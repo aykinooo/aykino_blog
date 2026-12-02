@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-01T10:49:46+00:00",
+  "generated_at": "2026-12-02T08:56:26+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-140260",
-      "summary": "A vulnerability was identified in SGLang up to 0.5.23. Affected is the function NGRAMWorker of the file python/sglang/srt/speculative/ngram_worker.py of the component NGRAM Speculative Decoding. Such manipulation leads to observable behavioral discrepancy. The attack can be launched remotely. The exploit is publicly available and might be used. The pull request to fix this issue awaits acceptance.",
-      "published": "2026-12-01T09:17:39.760",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140260"
+      "id": "CVE-2026-59444",
+      "summary": "Spring Integration Redis queue endpoints use unrestricted Java deserialization by default. RedisQueueMessageDrivenEndpoint and RedisQueueInboundGateway deserialize data read from Redis lists, while RedisQueueOutboundGateway deserializes replies, using JdkSerializationRedisSerializer unless an application configures another serializer.\n\n An attacker who can write crafted serialized data to a Redis list consumed by one of these endpoints can trigger deserialization of arbitrary classes. If a suitable gadget chain is present on the application's classpath, this can lead to remote code execution in the application process.\n\n Applications are affected when they use one of these Redis queue endpoints with its default serializer and allow an untrusted or compromised client to write to the relevant Redis list.",
+      "published": "2026-12-02T08:17:48.200",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59444"
     },
     {
-      "id": "CVE-2026-140257",
-      "summary": "A vulnerability was determined in Campcodes Online Hotel Reservation System 1.0. This impacts an unknown function of the file admin/edit_query_room.php of the component Admin Panel. This manipulation of the argument room_type/price causes missing authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
-      "published": "2026-12-01T09:17:39.557",
-      "cvss": 7.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140257"
-    },
-    {
-      "id": "CVE-2026-140256",
-      "summary": "A vulnerability was found in Pharmacy POS Pharmacy System 1.0. This affects the function pq of the file main/deletecustomer.php. The manipulation of the argument ID results in missing authorization. It is possible to launch the attack remotely. The exploit has been made public and could be used.",
-      "published": "2026-12-01T09:17:39.357",
-      "cvss": 7.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140256"
-    },
-    {
-      "id": "CVE-2026-129107",
-      "summary": "An unauthenticated remote attacker can obtain hard-coded credentials from exported device data and leverage them to gain administrative access to the affected device.",
-      "published": "2026-12-01T09:17:39.220",
-      "cvss": 9.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129107"
-    },
-    {
-      "id": "CVE-2026-122025",
-      "summary": "An unauthenticated remote attacker can enumerate the valid local accounts, identify which are locked/disabled or password-expired, and use the timing difference as an oracle where the status codes are insufficient. The impact is limited by rate limiting and information leaked is not extremely sensitive.",
-      "published": "2026-12-01T09:17:39.067",
+      "id": "CVE-2026-59443",
+      "summary": "By default, the FluxAggregatorMessageHandler derives the window size for a correlation group from the sequenceSize message header and passes it to the Reactor Flux.window(int) operator without any validation.\nA remote sender whose messages reach a default-configured FluxAggregatorMessageHandler can set this header to a very large value, such as Integer.MAX_VALUE , which opens a window that never closes.\nAll subsequent messages for that correlation key are then buffered in memory indefinitely, which leads to heap exhaustion and a denial of service for the whole application.\nA non-positive header value, or a message without a correlation key, also terminates the whole aggregating Flux , so the handler stops releasing any further groups.\n\n An application is affected if it uses the FluxAggregatorMessageHandler with the default window size (taken from the sequenceSize header) and the correlationId and sequenceSize headers can be set by untrusted message sources.",
+      "published": "2026-12-02T08:17:48.077",
       "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122025"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59443"
     },
     {
-      "id": "CVE-2026-118964",
-      "summary": "An unauthenticated remote attacker could bypass the need of knowing the username by passing * character as username and by guessing one of the passwords used by any of the accounts in the system. In worst case an attacker could guess a high privileged account password.",
-      "published": "2026-12-01T09:17:38.600",
-      "cvss": 8.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118964"
+      "id": "CVE-2026-59441",
+      "summary": "Trusted-Package Prefix Match allows subpackage deserialization in Spring Cloud Stream's Kafka Binder",
+      "published": "2026-12-02T08:17:47.957",
+      "cvss": 3.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59441"
+    },
+    {
+      "id": "CVE-2026-59440",
+      "summary": "As a feature, Spring Cloud Function provides ability specify type via \u2018type\u2019 parameter of the content type. However it does not provide any guards against specifying system/platform classes.",
+      "published": "2026-12-02T08:17:47.840",
+      "cvss": 3.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59440"
+    },
+    {
+      "id": "CVE-2026-59439",
+      "summary": "When an inbound Message payload is a JSON array, framework provides no control over its size. This could lead to OOM errors.",
+      "published": "2026-12-02T08:17:47.727",
+      "cvss": 3.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59439"
+    },
+    {
+      "id": "CVE-2026-59438",
+      "summary": "MongoDbMessageStore exposes an addAllowedPatterns() API that restricts which classes may be deserialized from stored ErrorMessage payloads. Its Javadoc does not state that it must be called before the store is initialized. The allow-list is copied by value into the internal converter only once, when the store is initialized. If addAllowedPatterns() is called after initialization, the new patterns are never applied. Because an empty allow-list permits every class, the store continues to deserialize arbitrary classes while the application believes it is restricted.\n\n An attacker who can influence the serialized bytes stored in the backing MongoDB collection can cause an arbitrary Java class to be deserialized, which may lead to remote code execution through a gadget chain. Applications that configure the allow-list before the store is initialized are not affected.",
+      "published": "2026-12-02T08:17:47.613",
+      "cvss": 6.6,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59438"
     }
   ]
 }
