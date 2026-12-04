@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-03T11:27:50+00:00",
+  "generated_at": "2026-12-04T07:51:40+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-143881",
-      "summary": "The MongoDB PHP Driver does not neutralize NUL characters in the user name and password values it places into the message it builds for SASL PLAIN authentication. A party who can choose the login values that an application passes to the driver can alter where the fields of that message begin and end. This may result in a receiving system reading a login name and secret that differ from the values the application supplied. Authenticating as a different account still requires that account's password. Only deployments that use SASL PLAIN authentication are affected.",
-      "published": "2026-12-03T11:17:33.310",
-      "cvss": 3.7,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143881"
+      "id": "CVE-2026-144736",
+      "summary": "The S-HR Human Resource Management System developed by Interinfo has an Arbitrary File Read vulnerability. Authenticated remote attackers can exploit Absolute Path Traversal to download arbitrary system files.",
+      "published": "2026-12-04T07:17:31.380",
+      "cvss": 6.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144736"
     },
     {
-      "id": "CVE-2026-143823",
-      "summary": "A flaw was found in MLflow where credential-redaction regular expressions used when handling skill registration errors could exhibit catastrophic backtracking (CWE-1333). \n\nA user with permission to register skills could submit crafted input via skill registration, bulk registration, or archive upload such that redaction of error text consumes excessive CPU on the MLflow tracking server, causing a denial of service that can affect other users of the same shared server. No confidentiality or integrity impact\nwas identified.",
-      "published": "2026-12-03T11:17:33.110",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143823"
+      "id": "CVE-2026-144735",
+      "summary": "The S-HR Human Resource Management System developed by Interinfo has a Stored Cross-Site Scripting vulnerability. Authenticated remote attackers can upload HTML attachments via a specific function, resulting in the execution of malicious JavaScript code when a user opens the attachment link.",
+      "published": "2026-12-04T07:17:31.090",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144735"
     },
     {
-      "id": "CVE-2026-119584",
-      "summary": "A memory leak was found in 389 Directory Server (389-ds-base). When processing an LDAP SearchRequest whose SubstringFilter contains a duplicate initial component, a duplicate final component, or a substring component with an unrecognized tag, the server's filter parser fails to release the associated memory before rejecting the request. A remote attacker who can reach the LDAP service, without needing to authenticate, can repeatedly send such malformed requests to exhaust server memory, resulting in a denial of service.",
-      "published": "2026-12-03T11:17:21.993",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119584"
-    },
-    {
-      "id": "CVE-2026-118472",
-      "summary": "A flaw was found in 389 Directory Server. A missing validation check in the Virtual List View (VLV) byValue candidate-trimming logic allows a search request that combines a server-side sort control naming an incompatible ordering rule with a VLV byValue request to crash the server via a NULL pointer dereference, resulting in denial of service.",
-      "published": "2026-12-03T11:17:21.777",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118472"
-    },
-    {
-      "id": "CVE-2026-116462",
-      "summary": "Strict name matching in certificate revocation",
-      "published": "2026-12-03T11:17:21.477",
+      "id": "CVE-2026-140867",
+      "summary": "Incorrect authorization vulnerability in Ash allows an actor to read counts, sums and attribute values of related records they cannot read via aggregates.\n\nAsh.Actions.Read (lib/ash/actions/read/read.ex) authorized an aggregate in two passes. Ash.Filter.relationship_filters/7 built a policy filter for each relationship it found an aggregate reading, and authorize_aggregate/11 looked each filter up and applied none when it found none. An aggregate the first pass did not reach ran without its destination's read policy. That covered an aggregate or calculation given as the field: of Ash.aggregate/3, the aggregates inside a calculation used as an aggregate's field, an aggregate in another aggregate's filter, sort or join filter, and an aggregate in a combination or in the sort of an atomic bulk update or destroy. Ash.count/2, Ash.exists/2 and Ash.aggregate/3 also ignored a read policy that is decided against the records, and an aggregate reached on these paths over a multitenant resource required no tenant.\n\nThis issue affects ash: from 2.17.22 before 3.39.1.",
+      "published": "2026-12-04T07:17:30.140",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116462"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140867"
     },
     {
-      "id": "CVE-2026-116375",
-      "summary": "TLS 1.3 HRR can bypass SNI-based client authentication",
-      "published": "2026-12-03T11:17:21.363",
+      "id": "CVE-2026-140436",
+      "summary": "Improper Restriction of Recursive Entity References vulnerability in YamlElixir.Mapper in KamilLelonek yaml_elixir allows an attacker to exhaust the memory of the BEAM node via a YAML document with nested anchors and aliases.\n\nyamerl resolves each alias to the term of its anchor, so the parsed document stays as small as the input. YamlElixir.Mapper.process/2 in lib/yaml_elixir/mapper.ex walks that document as a tree and builds a new copy of the anchored node for every alias. With nested anchors, the size of the result grows exponentially with the nesting depth. All YamlElixir.read_* functions are affected with their default options.\n\nThis issue affects yaml_elixir: from 0.0.1 before 2.13.0.",
+      "published": "2026-12-04T07:17:29.707",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116375"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140436"
+    },
+    {
+      "id": "CVE-2026-139967",
+      "summary": "Insertion of Sensitive Information into Log File vulnerability in team-alembic ash_authentication allows a reader of the audit log to sign in as any user who has signed in with an API key.\n\nThe audit_log add-on records every public argument of an audited action that is not marked sensitive?. The API key sign-in action written by mix ash_authentication.add_strategy.api_key, the API keys guide and the usage rules declares api_key without sensitive?, and nothing required it, so every API key sign-in, including each request AshAuthentication.Strategy.ApiKey.Plug authenticates, stored the plaintext key in the entry's extra_data. The application keeps only key hashes, but anyone who can read the audit table, its backups or an admin view of it obtains working keys. Magic link and confirmation tokens, one-time passwords, and TOTP and recovery codes were stored the same way when the action did not mark them sensitive.\n\nThis issue affects ash_authentication: from 4.12.0 before 4.15.2 and from 5.0.0-rc.0 before 5.0.0-rc.19.",
+      "published": "2026-12-04T07:17:29.423",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139967"
+    },
+    {
+      "id": "CVE-2026-128360",
+      "summary": "Incorrect Authorization vulnerability in ash_sql allows a caller in a multitenant application to receive aggregate values computed from another tenant's rows.\n\nAn aggregate can be given a tenant with the tenant option of Ash.Query.aggregate/5. AshSql.Aggregate.Lateral.add_aggregates/6 read only part of such an aggregate in that tenant. A field that is an aggregate or calculation, and what the aggregate's filter and sort refer to, were read in the tenant of the enclosing query, and with no tenant on that query they were read across every tenant. Aggregates over the same relationship were grouped into one lateral join without regard to their tenants, and with strategy(:context) multitenancy the aggregate was read in the schema of the enclosing query.\n\nThis issue affects ash_sql: from 0.1.0 before 0.9.1.",
+      "published": "2026-12-04T07:17:29.003",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128360"
     }
   ]
 }
