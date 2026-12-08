@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-08T04:19:38+00:00",
+  "generated_at": "2026-12-08T16:38:21+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-145737",
-      "summary": "In Solace Event Brokers before 10.26.11.15216, a stack-based buffer overflow in the SMF XA transaction control request parser in the message engine allows remote attackers to execute arbitrary code within the message engine or cause a denial of service (broker shutdown) because of mishandling of a signed length value. This affects Solace Event Broker (software broker, appliance, and Solace Cloud) before 10.8.1.638, 10.25.0.435, 10.26.0.9280, and 10.26.11.15216.",
-      "published": "2026-12-08T04:17:44.727",
+      "id": "CVE-2026-9217",
+      "summary": "An insufficient input validation vulnerability in the listed NETGEAR R7000 models allows an attacker with admin access on the local network to tamper with system files by executing unauthorized commands affecting mainly the integrity and confidentiality . This issue only affects devices where the ReadyShare USB storage feature is enabled.",
+      "published": "2026-12-08T16:18:16.987",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145737"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9217"
     },
     {
-      "id": "CVE-2026-141127",
-      "summary": "Incorrect Authorization vulnerability in ash-project ash allows an actor to update, and with return_records?: true to read, records that the read policies hide from them.\n\nWhen a bulk update on a query allows both the :atomic and the :stream strategy and an update policy uses a check that requires the original data, the atomic attempt in Ash.Actions.Update.Bulk.do_atomic_update/5 (lib/ash/actions/update/bulk.ex) stops with Ash.Error.Forbidden.InitialDataRequired and falls back to the stream strategy. The fallback reads the query without authorization, so the stream holds every record the query matches and not only the records the actor may read. Each record is still checked against the update policies. A bulk destroy with a soft destroy action runs as a bulk update and is affected in the same way.\n\nThis issue affects ash: from 3.0.0-rc.31 before 3.40.0.",
-      "published": "2026-12-08T04:17:44.243",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141127"
+      "id": "CVE-2026-80004",
+      "summary": "Memory corruption while processing operations in KGSL driver.",
+      "published": "2026-12-08T16:18:16.383",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80004"
     },
     {
-      "id": "CVE-2026-111361",
-      "summary": "A flaw was found in the containers/image library. This flaw allows a remote attacker operating a malicious or compromised registry to bypass container image signature and digest verification checks. When parsing container manifests, the library computes the manifest digest using unverified header data from legacy schema formats rather than hashing the actual manifest content. Consequently, an attacker can present a crafted manifest that reproduces the digest of an authentic, trusted image, causing client tools to accept and run untrusted container images.",
-      "published": "2026-12-08T04:17:42.433",
-      "cvss": 3.9,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111361"
+      "id": "CVE-2026-80002",
+      "summary": "Memory Corruption when processing GPU memory entries during speculative page faults without holding the memory map lock.",
+      "published": "2026-12-08T16:18:16.100",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80002"
     },
     {
-      "id": "CVE-2026-146733",
-      "summary": "A vulnerability has been found in D-Link DCS-931L up to 1.13.0. This vulnerability affects the function setSystemUserModify of the component alphapd. Such manipulation of the argument AdminID leads to os command injection. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used. This vulnerability only affects products that are no longer supported by the maintainer.",
-      "published": "2026-12-08T03:17:59.413",
-      "cvss": 9.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146733"
+      "id": "CVE-2026-80000",
+      "summary": "Uncontrolled resource consumption while processing command buffer packets with an invalid payload type leading to out-of-bounds memory read due to missing payload type validation.",
+      "published": "2026-12-08T16:18:15.807",
+      "cvss": 5.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80000"
     },
     {
-      "id": "CVE-2026-146445",
-      "summary": "**UNSUPPORTED WHEN ASSIGNED** A post-authentication command injection vulnerability in the \u201cqcmap_web_cgi\u201d CGI program of Zyxel NR2101 running customized firmware version V1.00(ABUS.4)C0 could allow an authenticated adjacent attacker on the WLAN to execute operating system (OS) commands by intercepting a valid session token and impersonating an administrator.",
-      "published": "2026-12-08T03:17:59.250",
-      "cvss": 6.4,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146445"
+      "id": "CVE-2026-79998",
+      "summary": "Memory Corruption when processing memory mapping requests with zero-size allocation during pool memory operations.",
+      "published": "2026-12-08T16:18:15.603",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79998"
     },
     {
-      "id": "CVE-2026-142372",
-      "summary": "Authentication Bypass by Primary Weakness vulnerability in team-alembic ash_authentication allows an attacker who controls an identity provider account to be signed in as another local user.\n\nAshAuthentication.Strategy.OAuth2.UserResolver.resolve/3 decides which account an OAuth2 or OIDC sign-in belongs to before the register action's upsert runs. When one of its lookups returns no record, it lets the upsert proceed, and the upsert matches an existing account by the action's upsert_identity (usually the email) without the resolver's email_verified and on_untrusted_email_match checks. This happens for a known sub whose identity points at a user that can no longer be read, for example after a soft delete. It also happens for every lookup when the user resource's primary read requires pagination, because read_one/3 takes the page that Ash.read/2 returns to mean no match. An unverified email is enough, and the attacker receives a session token for the matched account.\n\nThis issue affects ash_authentication: from 4.14.0 before 4.15.3 and from 5.0.0-rc.10 before 5.0.0-rc.20.",
-      "published": "2026-12-08T03:17:58.710",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142372"
+      "id": "CVE-2026-79997",
+      "summary": "Memory Corruption when processing FastRPC requests due to incorrect handle type being passed during buffer address updates.",
+      "published": "2026-12-08T16:18:15.383",
+      "cvss": 7.0,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-79997"
     }
   ]
 }
