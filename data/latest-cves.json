@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-09T16:31:12+00:00",
+  "generated_at": "2026-12-10T06:48:06+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-71359",
-      "summary": "Adobe Experience Manager Forms JEE is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Scope is changed.",
-      "published": "2026-12-08T23:18:31.250",
-      "cvss": 5.4,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71359"
+      "id": "CVE-2026-94363",
+      "summary": "The Greenpay Payment Gateway WordPress plugin before 4.0.10 does not verify the authenticity of a payment confirmation before marking a guest-created order as paid, allowing unauthenticated attackers to obtain the ordered goods without making any payment.",
+      "published": "2026-12-10T06:17:03.673",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94363"
     },
     {
-      "id": "CVE-2026-48400",
-      "summary": "Adobe Experience Manager Forms JEE is affected by an Information Exposure vulnerability that could result in privilege escalation. An attacker could exploit this vulnerability to gain limited read access to sensitive information. Exploitation of this issue does not require user interaction.",
-      "published": "2026-12-08T23:18:31.083",
+      "id": "CVE-2026-94362",
+      "summary": "The NetPay Checkout WordPress plugin before 2.01.06 does not verify that a payment confirmation notification actually originated from the payment processor before marking the associated order as paid, allowing unauthenticated attackers to forge payment confirmations for any order that has not yet completed a transaction through this gateway.",
+      "published": "2026-12-10T06:17:03.573",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94362"
+    },
+    {
+      "id": "CVE-2026-81157",
+      "summary": "The Robo Gallery  WordPress plugin before 6.0.0 does not enforce its private gallery access restriction in one of its access modes, allowing unauthenticated visitors to view the content of galleries an administrator has marked as private.",
+      "published": "2026-12-10T06:17:03.463",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81157"
+    },
+    {
+      "id": "CVE-2026-5117",
+      "summary": "The Everest Forms plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 3.4.8. This is due to a flawed check_admin_permissions() method in the EVF_Site_Assistant REST API controller (includes/RestApi/controllers/version1/class-evf-site-assistant.php). The method only performs current_user_can() capability checks when the HTTP Referer header contains the string 'page=evf-dashboard'. When no Referer header is present (or when the Referer does not contain this string), the method returns true unconditionally, bypassing all authorization checks. This makes it possible for unauthenticated attackers to read plugin configuration status via GET /wp-json/everest-forms/v1/site-assistant (information disclosure), modify setup wizard options via POST /wp-json/everest-forms/v1/site-assistant/skip-setup (option tampering through update_option() calls), and send templated emails to arbitrary addresses via POST /wp-json/everest-forms/v1/site-assistant/test-email (wp_mail() invocation).",
+      "published": "2026-12-10T06:17:03.053",
       "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48400"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5117"
     },
     {
-      "id": "CVE-2026-147378",
-      "summary": "A vulnerability was determined in PHPGurukul Online Library Management System 1.0. This issue affects the function UPDATE_CATEGORY_DETAILS of the file olms/olms/adminviews.py of the component Admin Views. This manipulation causes missing authentication. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
-      "published": "2026-12-08T23:18:30.810",
-      "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147378"
+      "id": "CVE-2026-14218",
+      "summary": "The Booking for Appointments and Events Calendar  WordPress plugin before 2.4.1 does not verify that the appointment being rescheduled belongs to the requesting customer for one-on-one services, allowing an authenticated customer to reschedule another customer's appointment.",
+      "published": "2026-12-10T06:17:02.943",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14218"
     },
     {
-      "id": "CVE-2026-147377",
-      "summary": "A vulnerability was found in dmellok tesserae up to 0.512.0. This vulnerability affects the function _fetch_via_urllib of the file plugins/news_rss/server.py of the component news_rss Widget. The manipulation of the argument url results in server-side request forgery. The attack may be performed from remote. The exploit has been made public and could be used. Upgrading to version 0.513.0 is able to resolve this issue. The patch is identified as 3b851f747b583f05ceeb9ffc6472dfa4e7d7a281. Upgrading the affected component is recommended.",
-      "published": "2026-12-08T23:18:30.550",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147377"
-    },
-    {
-      "id": "CVE-2026-147376",
-      "summary": "A vulnerability has been found in dmellok tesserae up to 0.513.0. This affects the function _claim_device_by_mac of the file app/rest_api.py of the component REST API Device Discovery. The manipulation of the argument mac leads to authentication bypass by spoofing. The attack can only be initiated within the local network. The exploit has been disclosed to the public and may be used. Upgrading to version 0.514.0 is able to mitigate this issue. The identifier of the patch is 783cc3a790015f7e5e4b4cc7bceebfacc7693b9f. It is suggested to upgrade the affected component.",
-      "published": "2026-12-08T23:18:30.257",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147376"
-    },
-    {
-      "id": "CVE-2026-147375",
-      "summary": "A flaw has been found in oblien OpenShip up to 0.9.12. Affected by this issue is the function roleAllowsResourceType of the file packages/platform/src/authorization.ts of the component Authorization Engine. Executing a manipulation can lead to incorrect authorization. The attack can be executed remotely. The exploit has been published and may be used. Upgrading to version 1.0.0 can resolve this issue. This patch is called e7c4fcf32221dd369a34d59184bb33959f526ee5. The affected component should be upgraded.",
-      "published": "2026-12-08T23:18:29.950",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147375"
+      "id": "CVE-2026-145537",
+      "summary": "The LifterLMS  WordPress plugin before 10.3.1 does not check that the order identified by a submitted order key belongs to the user placing the checkout before reassigning it, allowing authenticated users with Subscriber-level access who know another customer's order key to take over that order and overwrite its billing details.",
+      "published": "2026-12-10T06:17:02.840",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145537"
     }
   ]
 }
