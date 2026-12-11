@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-11T00:03:35+00:00",
+  "generated_at": "2026-12-11T14:57:37+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-96779",
-      "summary": "NewClaw is a local-first cognitive assistant with persistent semantic memory, native tool calling, provider fallback, and a web dashboard. Prior to 2.0.1, the dashboard signs and verifies session tokens in src/dashboard/routes/auth.ts with an HMAC key that falls back to a publicly known value when the DASHBOARD_PASSWORD environment variable is not set. Earlier source revisions used an empty key even when a password was configured through the web UI, and version 2.0.0 used a hardcoded fallback key when authentication was enabled without a stored password hash. A remote attacker who can reach the dashboard can forge a bearer or cookie token that authMiddleware accepts and access protected configuration, maintenance, restart, chat, trace, memory, and tool metadata routes. This issue is fixed in version 2.0.1.",
-      "published": "2026-12-10T23:17:34.060",
-      "cvss": 9.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96779"
+      "id": "CVE-2026-18213",
+      "summary": "Missing Authorization vulnerability in Bizim Hesap Bilgi Sistemleri Sanayi Ticaret Anonim \u015eirketi \u00d6n Muhasebe Program\u0131 allows Forceful Browsing.\n\nThis issue affects \u00d6n Muhasebe Program\u0131: through 2026-12-11.\u00a0NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-11T13:18:03.897",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18213"
     },
     {
-      "id": "CVE-2026-86010",
-      "summary": "Move Examples Gallery is a web application for browsing and rendering Move language example projects. Prior to 0.1.1, the README and source-file API routes join the user-controlled directory and file route parameters into filesystem paths without verifying that the resolved paths remain under the examples root. A remote client can use traversal components to read arbitrary local files that the server process is permitted to open. The advisory identifies version 0.1.1 as fixed, but publication of that version could not be verified as of this review.",
-      "published": "2026-12-10T23:17:33.940",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86010"
+      "id": "CVE-2026-18033",
+      "summary": "Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in Bizim Hesap Bilgi Sistemleri Sanayi Ticaret Anonim \u015eirketi \u00d6n Muhasebe Program\u0131 allows Stored XSS.\n\nThis issue affects \u00d6n Muhasebe Program\u0131: through 2026-12-11.\u00a0NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-11T13:18:03.730",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18033"
     },
     {
-      "id": "CVE-2026-85729",
-      "summary": "TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb's TSocket.Destroy method decrements the global SocksCount value for sockets that were never counted after startup or CMaxConnections rejection, causing the counter to drift below the true number of live connections. A remote unauthenticated attacker can repeatedly open and drop connections until the 512-connection CMaxConnections guard no longer activates at the intended threshold, weakening the prior Slowloris mitigation and allowing worker-thread exhaustion that denies service to legitimate clients. This issue is fixed in 2.05.",
-      "published": "2026-12-10T23:17:33.757",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85729"
+      "id": "CVE-2026-148132",
+      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in JS Morisset WPSSO Core wpsso allows Reflected XSS.This issue affects WPSSO Core: from n/a before 22.8.3.",
+      "published": "2026-12-11T13:17:59.763",
+      "cvss": 7.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-148132"
     },
     {
-      "id": "CVE-2026-85728",
-      "summary": "TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb writes the decoded URI path and other user-controlled request fields to its access, referer, and agent logs without neutralizing control characters or quoted-field delimiters. A remote unauthenticated attacker can inject carriage returns and line feeds to forge log records, use other control bytes to corrupt log parsers or terminal output, or use a double quote to escape the quoted request-line field. This issue is fixed in 2.05.",
-      "published": "2026-12-10T23:17:33.580",
+      "id": "CVE-2026-147723",
+      "summary": "@fastify/session is a session plugin for the Fastify web framework. In versions through 11.2.1, when the session cookie is configured with secure set to 'auto', a session first created over plain HTTP stores the cookie attributes resolved for that request, without the Secure flag, and later HTTPS requests that restore the session, including the session regeneration applications typically perform at login, re-issue the session cookie still without the Secure attribute. The browser then sends the session identifier on plain-HTTP requests to the site, where an on-path attacker can read it and take over the session, including after the user logs in. Only sites reachable over HTTP without HSTS that use secure 'auto' are affected, and explicit secure true or secure false configurations are not. The issue is fixed in @fastify/session 11.2.2, and users should upgrade to 11.2.2 or later. As a workaround, set the cookie secure option to true when the application is served over HTTPS, or redirect HTTP to HTTPS with HSTS before any session is created.",
+      "published": "2026-12-11T13:17:57.630",
+      "cvss": 6.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147723"
+    },
+    {
+      "id": "CVE-2026-147708",
+      "summary": "fastify is a fast and low overhead web framework for Node.js. In versions through 5.12.8, when a route's headers schema is a schema object registered with addSchema and carrying a root $id, fastify compiles the registered schema instead of its case-normalized copy, so header names written in canonical mixed case are checked against the lowercased request headers provided by Node.js and the constraints defined for those headers, such as required properties and dependencies, are not enforced. An unauthenticated client can send requests that violate the header schema and bypass any authorization logic that relies on it. Header schemas that also contain an external $ref are still not normalized and emit the documented FSTSEC002 warning. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, do not pass a registered schema object directly as a route's headers schema, and instead inline the header schema or write its header names in lowercase.",
+      "published": "2026-12-11T13:17:57.483",
       "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85728"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147708"
     },
     {
-      "id": "CVE-2026-85727",
-      "summary": "TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb accepts requests with a non-empty Transfer-Encoding header even though it does not implement transfer coding, allowing TinyWeb and an upstream shared proxy or cache to disagree about request-body boundaries. A remote unauthenticated attacker can use this discrepancy to have body octets interpreted as a pipelined request, enabling HTTP request smuggling that may poison caches or bypass front-end access controls. This issue is fixed in 2.05.",
-      "published": "2026-12-10T23:17:33.360",
+      "id": "CVE-2026-147697",
+      "summary": "fastify is a fast and low overhead web framework for Node.js. In versions 5.8.0 through 5.12.8, when fastify is configured with a nonzero handlerTimeout, a request whose lifecycle is still running when the timeout fires can crash the server: if an onError hook is still running, if a callback-style onSend or preSerialization hook completes after the timeout response was sent, or if the route handler completes while the timeout's own onError hooks run, fastify raises an uncaught exception that terminates the Node.js process and interrupts any other in-flight requests. An unauthenticated client can trigger this on any route where the handler or one of these hooks can run longer than the timeout, and a pending onSend hook could also make the timeout response carry the handler's original payload. The default handlerTimeout of 0 is not affected. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, set handlerTimeout to 0, which disables the affected timeout path.",
+      "published": "2026-12-11T13:17:57.333",
       "cvss": 5.9,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85727"
-    },
-    {
-      "id": "CVE-2026-85280",
-      "summary": "go-openapi swag provides utility packages used by go-openapi projects. Prior to 0.27.1, yamlutils.YAMLToJSON repeatedly expands the subtree referenced by each YAML alias without bounding cumulative alias expansion, and its yamlNode AliasNode handling re-walks and re-expands the aliased node tree on every reference rather than memoizing resolved aliases. An unauthenticated attacker who can supply YAML to an application that uses YAMLToJSON directly or through a go-openapi or go-swagger consumer can submit a compact chain of anchors whose repeated aliases expand disproportionately, exhausting resources and causing a fatal runtime error that terminates the process and its in-flight requests. This issue is fixed in 0.27.1.",
-      "published": "2026-12-10T23:17:33.220",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85280"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147697"
     }
   ]
 }
