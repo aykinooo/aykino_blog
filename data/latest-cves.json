@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-10T06:48:06+00:00",
+  "generated_at": "2026-12-11T00:03:35+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-94363",
-      "summary": "The Greenpay Payment Gateway WordPress plugin before 4.0.10 does not verify the authenticity of a payment confirmation before marking a guest-created order as paid, allowing unauthenticated attackers to obtain the ordered goods without making any payment.",
-      "published": "2026-12-10T06:17:03.673",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94363"
+      "id": "CVE-2026-96779",
+      "summary": "NewClaw is a local-first cognitive assistant with persistent semantic memory, native tool calling, provider fallback, and a web dashboard. Prior to 2.0.1, the dashboard signs and verifies session tokens in src/dashboard/routes/auth.ts with an HMAC key that falls back to a publicly known value when the DASHBOARD_PASSWORD environment variable is not set. Earlier source revisions used an empty key even when a password was configured through the web UI, and version 2.0.0 used a hardcoded fallback key when authentication was enabled without a stored password hash. A remote attacker who can reach the dashboard can forge a bearer or cookie token that authMiddleware accepts and access protected configuration, maintenance, restart, chat, trace, memory, and tool metadata routes. This issue is fixed in version 2.0.1.",
+      "published": "2026-12-10T23:17:34.060",
+      "cvss": 9.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96779"
     },
     {
-      "id": "CVE-2026-94362",
-      "summary": "The NetPay Checkout WordPress plugin before 2.01.06 does not verify that a payment confirmation notification actually originated from the payment processor before marking the associated order as paid, allowing unauthenticated attackers to forge payment confirmations for any order that has not yet completed a transaction through this gateway.",
-      "published": "2026-12-10T06:17:03.573",
+      "id": "CVE-2026-86010",
+      "summary": "Move Examples Gallery is a web application for browsing and rendering Move language example projects. Prior to 0.1.1, the README and source-file API routes join the user-controlled directory and file route parameters into filesystem paths without verifying that the resolved paths remain under the examples root. A remote client can use traversal components to read arbitrary local files that the server process is permitted to open. The advisory identifies version 0.1.1 as fixed, but publication of that version could not be verified as of this review.",
+      "published": "2026-12-10T23:17:33.940",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94362"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86010"
     },
     {
-      "id": "CVE-2026-81157",
-      "summary": "The Robo Gallery  WordPress plugin before 6.0.0 does not enforce its private gallery access restriction in one of its access modes, allowing unauthenticated visitors to view the content of galleries an administrator has marked as private.",
-      "published": "2026-12-10T06:17:03.463",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81157"
+      "id": "CVE-2026-85729",
+      "summary": "TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb's TSocket.Destroy method decrements the global SocksCount value for sockets that were never counted after startup or CMaxConnections rejection, causing the counter to drift below the true number of live connections. A remote unauthenticated attacker can repeatedly open and drop connections until the 512-connection CMaxConnections guard no longer activates at the intended threshold, weakening the prior Slowloris mitigation and allowing worker-thread exhaustion that denies service to legitimate clients. This issue is fixed in 2.05.",
+      "published": "2026-12-10T23:17:33.757",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85729"
     },
     {
-      "id": "CVE-2026-5117",
-      "summary": "The Everest Forms plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 3.4.8. This is due to a flawed check_admin_permissions() method in the EVF_Site_Assistant REST API controller (includes/RestApi/controllers/version1/class-evf-site-assistant.php). The method only performs current_user_can() capability checks when the HTTP Referer header contains the string 'page=evf-dashboard'. When no Referer header is present (or when the Referer does not contain this string), the method returns true unconditionally, bypassing all authorization checks. This makes it possible for unauthenticated attackers to read plugin configuration status via GET /wp-json/everest-forms/v1/site-assistant (information disclosure), modify setup wizard options via POST /wp-json/everest-forms/v1/site-assistant/skip-setup (option tampering through update_option() calls), and send templated emails to arbitrary addresses via POST /wp-json/everest-forms/v1/site-assistant/test-email (wp_mail() invocation).",
-      "published": "2026-12-10T06:17:03.053",
+      "id": "CVE-2026-85728",
+      "summary": "TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb writes the decoded URI path and other user-controlled request fields to its access, referer, and agent logs without neutralizing control characters or quoted-field delimiters. A remote unauthenticated attacker can inject carriage returns and line feeds to forge log records, use other control bytes to corrupt log parsers or terminal output, or use a double quote to escape the quoted request-line field. This issue is fixed in 2.05.",
+      "published": "2026-12-10T23:17:33.580",
       "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5117"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85728"
     },
     {
-      "id": "CVE-2026-14218",
-      "summary": "The Booking for Appointments and Events Calendar  WordPress plugin before 2.4.1 does not verify that the appointment being rescheduled belongs to the requesting customer for one-on-one services, allowing an authenticated customer to reschedule another customer's appointment.",
-      "published": "2026-12-10T06:17:02.943",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14218"
+      "id": "CVE-2026-85727",
+      "summary": "TinyWeb is a web server for Windows written in Delphi. Prior to 2.05, TinyWeb accepts requests with a non-empty Transfer-Encoding header even though it does not implement transfer coding, allowing TinyWeb and an upstream shared proxy or cache to disagree about request-body boundaries. A remote unauthenticated attacker can use this discrepancy to have body octets interpreted as a pipelined request, enabling HTTP request smuggling that may poison caches or bypass front-end access controls. This issue is fixed in 2.05.",
+      "published": "2026-12-10T23:17:33.360",
+      "cvss": 5.9,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85727"
     },
     {
-      "id": "CVE-2026-145537",
-      "summary": "The LifterLMS  WordPress plugin before 10.3.1 does not check that the order identified by a submitted order key belongs to the user placing the checkout before reassigning it, allowing authenticated users with Subscriber-level access who know another customer's order key to take over that order and overwrite its billing details.",
-      "published": "2026-12-10T06:17:02.840",
+      "id": "CVE-2026-85280",
+      "summary": "go-openapi swag provides utility packages used by go-openapi projects. Prior to 0.27.1, yamlutils.YAMLToJSON repeatedly expands the subtree referenced by each YAML alias without bounding cumulative alias expansion, and its yamlNode AliasNode handling re-walks and re-expands the aliased node tree on every reference rather than memoizing resolved aliases. An unauthenticated attacker who can supply YAML to an application that uses YAMLToJSON directly or through a go-openapi or go-swagger consumer can submit a compact chain of anchors whose repeated aliases expand disproportionately, exhausting resources and causing a fatal runtime error that terminates the process and its in-flight requests. This issue is fixed in 0.27.1.",
+      "published": "2026-12-10T23:17:33.220",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145537"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85280"
     }
   ]
 }
