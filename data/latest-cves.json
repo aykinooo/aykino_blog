@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-12T07:39:55+00:00",
+  "generated_at": "2026-12-13T00:01:00+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-150287",
-      "summary": "A vulnerability was detected in Imou LC-TA4D 3.010.0000000.1.R.250704. Affected by this issue is some unknown functionality of the component RTSP OPTIONS Header Handler. The manipulation results in resource consumption. The attack can be executed remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "published": "2026-12-12T07:17:43.140",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150287"
+      "id": "CVE-2026-150732",
+      "summary": "When the Postiz support bot refused a self-service refund, it posted a notice in the ticket asking staff to approve or deny the refund with a command. To find the refund to approve, the bot also accepted any of its own messages that started like that notice. A customer's question is posted by the bot itself when a ticket opens, so a customer could write a question that read like the notice and named any charge.\n\nWhen a staff member then approved it, the bot refunded the named charge in full, without the self-service limits on amount, charge age, plan length or earlier refunds, and without showing the real amount first. A charge of another customer could be named too: it was refunded to that customer's card, and the requesting customer's own subscription was cancelled.\n\nA staff member had to approve the request.",
+      "published": "2026-12-12T19:19:49.587",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150732"
     },
     {
-      "id": "CVE-2026-6502",
-      "summary": "A use-after-free vulnerability was found in QEMU's virtio-gpu virgl device. When a guest submits a duplicate resource_id in a create blob command, the g_autofree mechanism frees an existing resource still linked in the resource list, leading to use-after-free on subsequent lookups.",
-      "published": "2026-12-12T06:19:01.550",
-      "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6502"
+      "id": "CVE-2026-150731",
+      "summary": "The Postiz support bot links a Discord account to a Postiz account so that support tickets and billing requests know who the customer is. A member starts the link in Discord and approves it in the browser. The bot tied the link to the Discord member who started it, not to the person finishing it in the browser, and did not show that person which Discord account would be linked.\n\nA member could therefore send their link to a Postiz customer. If the customer, signed in to Postiz, approved it, the customer's Postiz account and billing record were linked to the member's Discord account. The member could then open support tickets that appeared to come from the customer, see the customer's latest charge, and use the self-service billing requests on the customer's subscription.\n\nRefunds still went to the customer's own card. The customer had to open the link and approve access.",
+      "published": "2026-12-12T19:19:49.473",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150731"
     },
     {
-      "id": "CVE-2026-6425",
-      "summary": "A stack buffer overflow was found in QEMU's libvhost-user and libvduse libraries. When an indirect descriptor table crosses a memory region boundary, pointer arithmetic uses a byte count on a struct pointer, causing writes beyond the stack buffer. A malicious guest can exploit this to crash the vhost-user backend process or potentially execute code.",
-      "published": "2026-12-12T06:19:01.357",
-      "cvss": 5.6,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6425"
+      "id": "CVE-2026-150730",
+      "summary": "The Postiz support bot includes a billing dashboard for staff, with an administrator role and an operator role that may only read and queue actions for an administrator. The dashboard checked the role for actions sent through its billing action queue, but the actions of its individual sections went to Stripe directly without checking the role.\n\nA signed-in operator could therefore run administrator-only actions: create a Stripe webhook endpoint at an address of their choice and receive its signing secret, so that every later billing event, including customer names, email addresses and card details shown in events, was sent there; create coupons and promotion codes; start, cancel or reverse payouts; grant credit; link or delete customers; and act on disputes.\n\nOnly people on the dashboard's allowed users list could sign in.",
+      "published": "2026-12-12T19:19:49.357",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150730"
     },
     {
-      "id": "CVE-2026-5744",
-      "summary": "A heap buffer overflow was found in QEMU's UEFI variable service emulation. When writing back an MM command response via the PIO path, the memcpy in uefi_vars_cmd_mm() copies more bytes than the buffer can hold, overflowing by 24 bytes. A malicious guest can trigger this to crash the QEMU process, resulting in a denial of service.",
-      "published": "2026-12-12T06:19:01.147",
-      "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5744"
+      "id": "CVE-2026-150729",
+      "summary": "The Postiz support bot imports feedback sent from the Postiz web app through Sentry into the support desk. Feedback reaches Sentry with a public key that every visitor's browser holds, so the sender, the email address and the account details in it are not verified. The bot nevertheless attached each feedback to the support contact with that email address, created the conversation as written by that customer, and recorded the account details from the feedback on the customer's contact.\n\nAnyone could therefore open a conversation that support saw as coming from a real customer, for example asking to cancel a subscription or change account details, and overwrite the account details shown on that customer's contact. Replies went to the real customer.",
+      "published": "2026-12-12T19:19:49.233",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150729"
     },
     {
-      "id": "CVE-2026-41440",
-      "summary": "A misaligned pointer cast was found in QEMU's UEFI variable service authentication path. A pointer from a shared buffer is cast to a struct without ensuring proper alignment, causing a SIGBUS crash on ARM and RISC-V architectures.",
-      "published": "2026-12-12T06:19:00.853",
-      "cvss": 3.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41440"
+      "id": "CVE-2026-150712",
+      "summary": "GNU a2ps through 4.15.8 contains an OS command injection vulnerability that allows attackers to execute commands by crafting input file names passed to delegations. The $f and $N meta-sequences expand unescaped into popen() commands in subcontract(), so names containing single quotes, $(), or backticks run commands as the user invoking a2ps.",
+      "published": "2026-12-12T19:19:49.060",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150712"
     },
     {
-      "id": "CVE-2026-41439",
-      "summary": "An out-of-bounds read was found in QEMU's UEFI variable service PKCS7 handling. The code accesses data at fixed offsets without verifying the input size, allowing a guest to trigger reads past the buffer end with short PKCS7 input.",
-      "published": "2026-12-12T06:18:59.940",
-      "cvss": 5.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41439"
+      "id": "CVE-2026-150711",
+      "summary": "D-Link DIR-865L rev A1 firmware 1.08B01 through 1.20B01 beta01 contains an OS command injection vulnerability that allows authenticated administrators to execute commands by supplying a crafted service name. Attackers can inject shell metacharacters into the service name processed by webinc/wand.php during configuration activation, which is written into a generated shell script executed as root.",
+      "published": "2026-12-12T19:19:48.863",
+      "cvss": 7.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150711"
     }
   ]
 }
