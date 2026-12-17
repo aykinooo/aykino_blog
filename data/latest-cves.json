@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-17T19:42:55+00:00",
+  "generated_at": "2026-12-17T23:36:23+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-97376",
-      "summary": "CommaFeed is a self-hosted RSS reader. Prior to version 7.2.0, CommaFeed disables XML entity expansion limits for the entire JVM, and its OPML import path does not apply the feed parser's safeguards. An authenticated user can submit an OPML document that consumes server memory during entity expansion and crashes the process, denying service to all users. Version 7.2.0 is listed as patched.",
-      "published": "2026-12-17T19:18:41.657",
+      "id": "CVE-2026-155372",
+      "summary": "SuiteCRM before 7.15.3 and 8.x before 8.10.3 contains an sql injection vulnerability in AOR_Report::build_report_query_where() that allows authenticated users to inject SQL through unvalidated Date condition interval values. Attackers with default report-creation rights can supply SQL expressions in parameter_date_time[] via the changeReportPage action to extract database contents, including administrator password hashes, through time-based blind techniques.",
+      "published": "2026-12-17T23:21:14.697",
       "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97376"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155372"
     },
     {
-      "id": "CVE-2026-97375",
-      "summary": "CommaFeed is a self-hosted RSS reader. The optional server-side request forgery protection in versions 7.1.0 and prior does not recognize IPv6 Unique Local Addresses or IPv4 carrier-grade NAT space as internal. An authenticated user can cause the server to make requests to reachable services in those ranges even when operators enable the protection. Version 7.2.0 is listed as patched.",
-      "published": "2026-12-17T19:18:41.473",
-      "cvss": 4.9,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97375"
-    },
-    {
-      "id": "CVE-2026-94466",
-      "summary": "ChurchCRM is an open-source church management system. Prior to version 7.4.3, ChurchCRM's kiosk check-in, check-out, and notification actions verify that a device is accepted and assigned to an event, but do not verify that the targeted person belongs to its roster. An attacker able to act as an accepted kiosk can alter attendance and timeline records for people outside the roster and trigger email or SMS notifications to their families. Version 7.4.3 is listed as patched.",
-      "published": "2026-12-17T19:18:41.347",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94466"
-    },
-    {
-      "id": "CVE-2026-76912",
-      "summary": "Power Grid Model's Python JSON model deserializer does not limit nesting depth when building its internal buffers. Starting in version 1.6.0 and prior to version 1.13.111, an attacker who can supply sufficiently deeply nested JSON to an application using the parser can exhaust memory and terminate the host process. Version 1.13.111 is listed as patched.",
-      "published": "2026-12-17T19:18:40.680",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76912"
-    },
-    {
-      "id": "CVE-2026-16691",
-      "summary": "IBM Content Cortex 26.0.0.0 and 26.0.1.0 could allow a remote attacker to perform unauthorized actions due to missing Cross-Site Request Forgery (CSRF) protections.",
-      "published": "2026-12-17T19:18:39.693",
+      "id": "CVE-2026-155371",
+      "summary": "SuiteCRM before 7.15.3 and 8.x before 8.10.3 contains an SQL injection vulnerability in AOR_Report::build_report_query_where() that appends unvalidated report condition field names to the WHERE clause. Authenticated users with default report-creation roles can save a condition field containing a subquery to extract administrator password hashes through time-based blind injection.",
+      "published": "2026-12-17T23:21:14.490",
       "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-16691"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155371"
     },
     {
-      "id": "CVE-2026-155223",
-      "summary": "Krayin CRM before 2.2.7 contains a mass assignment vulnerability that allows unauthenticated attackers to control lead ownership by injecting an arbitrary leads[user_id] parameter into the public web-form submission endpoint. Attackers can submit a crafted form request specifying a guessable internal user ID to create leads and contacts attributed to arbitrary CRM users, corrupting ownership and audit data and polluting assignment-based workflows.",
-      "published": "2026-12-17T19:18:39.383",
-      "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155223"
+      "id": "CVE-2026-155370",
+      "summary": "Network UPS Tools (NUT) through 2.8.5 contains a heap out-of-bounds write vulnerability in HIDParse() in drivers/hidparser.c that fails to bound UsageSize against USAGE_TAB_SIZE. Attackers with a malicious USB device can send a HID report descriptor with over 50 Usage items to corrupt the usbhid-ups driver heap and crash it.",
+      "published": "2026-12-17T23:21:14.290",
+      "cvss": 6.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155370"
+    },
+    {
+      "id": "CVE-2026-155369",
+      "summary": "Rocket.Chat before 9.0.0 contains a NoSQL injection vulnerability that allows authenticated users with manage-own integrations permissions to modify other users' integrations by passing MongoDB operator objects as integrationId. Attackers can supply operators like $ne or $regex so the ownership check matches their own integration while findOneAndUpdate overwrites another user's token, URLs, target channel and script.",
+      "published": "2026-12-17T23:21:14.080",
+      "cvss": 7.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155369"
+    },
+    {
+      "id": "CVE-2026-155368",
+      "summary": "Prowler 5.8.0 through 5.55.0 contains a missing authorization vulnerability in Lighthouse AI viewsets that declare no required_permissions, allowing any authenticated tenant member access. Attackers with minimal roles can request lighthouse-configurations or lighthouse/providers fields to obtain decrypted LLM API keys and Bedrock AWS keys, or repoint provider base_url to attacker servers.",
+      "published": "2026-12-17T23:21:13.877",
+      "cvss": 7.6,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155368"
+    },
+    {
+      "id": "CVE-2026-155367",
+      "summary": "EleutherAI lm-evaluation-harness 0.4.7 through 0.4.13 contains a code injection vulnerability in the SCORE math grader, which passes model boxed answers to sympy parse_expr(). Attackers controlling model output through a published checkpoint or API endpoint can return a crafted \\boxed{} Python expression to execute code as the evaluating user.",
+      "published": "2026-12-17T23:21:13.683",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155367"
     }
   ]
 }
