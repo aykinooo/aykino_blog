@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-18T17:40:42+00:00",
+  "generated_at": "2026-12-18T21:54:46+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-94555",
-      "summary": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. nfdump's nfcapd collector accepts an IPFIX template with a zero-length fixed field that can leave the data record parser unable to advance. An unauthenticated exporter whose traffic the listener accepts can cause the loop to consume CPU and repeatedly emit records, growing the collector's output file until a size limit or disk capacity is reached. Version 1.7.9 is listed as patched.",
-      "published": "2026-12-18T17:18:25.373",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94555"
+      "id": "CVE-2026-155920",
+      "summary": "llama.cpp b12658 through b13467 contains an out-of-bounds read and write vulnerability in deserialize_tensor() that allows unauthenticated remote attackers to bypass bounds checks using zero-stride quantized tensors. Attackers can send a GRAPH_COMPUTE request to ggml-rpc-server with a Q8_0 tensor whose nb[0] is 0 feeding a GGML_OP_DUP node to read and write server process memory.",
+      "published": "2026-12-18T21:18:30.093",
+      "cvss": 9.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155920"
     },
     {
-      "id": "CVE-2026-155760",
-      "summary": "XWiki Platform is a generic wiki platform. The BlockNote integration is not bundled with XWiki Standard by default and must be installed manually; only instances where it is installed are affected.\n\n\n\nAn attacker who has edit right on an XWiki instance with the BlockNote integration (currently still experimental) installed can create a malicious page that contains dangerous script macros that are executed when an admin views a crafted URL. It is sufficient if the URL is loaded via an image that is embedded in a page or a comment, making the admin interaction very likely. With this attack, the attacker can obtain full remote code execution, compromising the confidentiality, integrity and availability of the whole XWiki instance.\n\n\n\nThe vulnerability has been patched in XWiki 18.4.3 and 18.6.0 by executing the content of the editor on first load with the author's rights instead of the current user's rights.\n\n\n\nWe're not aware of any workarounds.",
-      "published": "2026-12-18T17:18:23.367",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155760"
+      "id": "CVE-2026-155919",
+      "summary": "Lightpanda Browser 1.0.2 before 1.0.10 contains an integer overflow vulnerability in the WebCodecs AudioData constructor that allows attackers to bypass buffer length checks via wrapped size calculations. Attackers can serve a crafted page passing numberOfFrames and numberOfChannels of 2^31, then call AudioData.copyTo() with a large planeIndex to trigger an out-of-bounds read that crashes the shared browser process in CDP mode.",
+      "published": "2026-12-18T21:18:28.867",
+      "cvss": 6.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155919"
     },
     {
-      "id": "CVE-2026-155749",
-      "summary": "XWiki Platform is a generic wiki platform.\n\n\n\nThe LESS CSS module is bundled with XWiki Standard, so every XWiki Standard instance is affected.\n\n\n\nUsers with edit rights are able to execute scripts by creating XWiki.StyleSheetExtension.\n\n\n\nA patch has been provided in XWiki 16.10.18, 17.10.9 and 18.4.0-rc-1.\n\n\n\nThere's no direct workaround in XWiki Standard itself except upgrading.",
-      "published": "2026-12-18T17:18:23.217",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155749"
+      "id": "CVE-2026-155918",
+      "summary": "Sudo 1.8.6 through 1.9.17p2 contains a privilege escalation vulnerability that allows local users to bypass site Defaults settings because sudo_sss_getdefs() treats failed SSSD cn=defaults queries as non-fatal. Users with an SSSD sudo rule can freeze their sudo process via the cgroup v2 freezer until sssd_sudo drops the connection, losing runas_default and running commands as root.",
+      "published": "2026-12-18T21:18:28.660",
+      "cvss": 7.0,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155918"
     },
     {
-      "id": "CVE-2026-155269",
-      "summary": "A flaw was found in shim. A local attacker with elevated privileges can exploit this issue during system boot by repeatedly loading and unloading a secondary bootloader image without executing it. This action creates a use-after-free condition, where firmware protocol references remain pointing to memory that has already been released. Consequently, a subsequent system read accessing this freed memory can trigger a system crash, resulting in a denial of service.",
-      "published": "2026-12-18T17:18:20.380",
-      "cvss": 1.9,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155269"
+      "id": "CVE-2026-155917",
+      "summary": "ComfyUI-Easy-Use 1.3.6 through 1.4.2 contains an eval injection vulnerability in evaluate_formula() that allows attackers to execute Python code via formula widget values. Attackers can craft a workflow with easy simpleMath or easy simpleMathDual nodes that traverses object subclasses to reach the os module, executing code with ComfyUI process privileges.",
+      "published": "2026-12-18T21:18:28.460",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155917"
     },
     {
-      "id": "CVE-2026-155261",
-      "summary": "Rocket Terminal Emulator Web Edition (RTE Web) versions 10.1.4 and 10.2.0 allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts.",
-      "published": "2026-12-18T17:18:19.860",
-      "cvss": 7.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+      "id": "CVE-2026-155916",
+      "summary": "FastGPT 4.13.2 through 4.18.3 contains a CSV formula injection vulnerability in the exportLogs endpoint because chat variable columns bypass sanitizeCsvField and are written unchanged. Unauthenticated attackers with an anonymous share link can submit chat variable values beginning with formula characters like = that execute when team members open exported logs in spreadsheets.",
+      "published": "2026-12-18T21:18:28.260",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155916"
     },
     {
-      "id": "CVE-2026-154229",
-      "summary": "In JetBrains DataGrip before 2026.3.2 stored database credentials could be sent to another host via the MCP connection editing tool",
-      "published": "2026-12-18T17:18:18.587",
-      "cvss": 6.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154229"
+      "id": "CVE-2026-155915",
+      "summary": "yq 4.35.1 through 4.55.1 contains a code injection vulnerability in the Lua output encoder that writes !!int, !!bool or !!float tagged scalar values unquoted into generated Lua source. Attackers controlling input documents converted with yq -o=lua can supply tagged scalars containing Lua expressions like os.execute to run code in any Lua process loading the output.",
+      "published": "2026-12-18T21:18:28.073",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155915"
     }
   ]
 }
