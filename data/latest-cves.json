@@ -1,7 +1,14 @@
 {
-  "generated_at": "2026-12-19T01:14:36+00:00",
+  "generated_at": "2026-12-19T06:16:18+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
+    {
+      "id": "CVE-2026-128977",
+      "summary": "Use-after-free in the NXP Vivante/Galcore GPU kernel\ndriver's DRM/Galcore bridge may allow a local low-privileged attacker to\nrelease video memory prematurely through the DRM interface, potentially\nresulting in arbitrary kernel memory modification and privilege escalation. The\naffected code is\u00a0built only when gcdENABLE_DRM is enabled, a setting\nintended for Android\u00a0configurations of NXP i.MX SoCs that integrate a Vivante\nGPU.\u00a0\n\nAffected versions: 6.4.11.p3 and before. Fixed in version\n6.4.11.p4.",
+      "published": "2026-12-19T06:07:42.990",
+      "cvss": 7.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128977"
+    },
     {
       "id": "CVE-2026-155920",
       "summary": "llama.cpp b12658 through b13467 contains an out-of-bounds read and write vulnerability in deserialize_tensor() that allows unauthenticated remote attackers to bypass bounds checks using zero-stride quantized tensors. Attackers can send a GRAPH_COMPUTE request to ggml-rpc-server with a Q8_0 tensor whose nb[0] is 0 feeding a GGML_OP_DUP node to read and write server process memory.",
@@ -36,13 +43,6 @@
       "published": "2026-12-18T21:18:28.260",
       "cvss": 5.4,
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155916"
-    },
-    {
-      "id": "CVE-2026-155915",
-      "summary": "yq 4.35.1 through 4.55.1 contains a code injection vulnerability in the Lua output encoder that writes !!int, !!bool or !!float tagged scalar values unquoted into generated Lua source. Attackers controlling input documents converted with yq -o=lua can supply tagged scalars containing Lua expressions like os.execute to run code in any Lua process loading the output.",
-      "published": "2026-12-18T21:18:28.073",
-      "cvss": 7.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155915"
     }
   ]
 }
