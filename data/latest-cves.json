@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-19T06:16:18+00:00",
+  "generated_at": "2026-12-19T13:12:26+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-128977",
-      "summary": "Use-after-free in the NXP Vivante/Galcore GPU kernel\ndriver's DRM/Galcore bridge may allow a local low-privileged attacker to\nrelease video memory prematurely through the DRM interface, potentially\nresulting in arbitrary kernel memory modification and privilege escalation. The\naffected code is\u00a0built only when gcdENABLE_DRM is enabled, a setting\nintended for Android\u00a0configurations of NXP i.MX SoCs that integrate a Vivante\nGPU.\u00a0\n\nAffected versions: 6.4.11.p3 and before. Fixed in version\n6.4.11.p4.",
-      "published": "2026-12-19T06:07:42.990",
-      "cvss": 7.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128977"
+      "id": "CVE-2026-155940",
+      "summary": "### Summary\n\nStarlette's router accepted request paths with a trailing newline (`%0A`), allowing a request such as `/admin%0A` to match the `/admin` route.\n\n### Impact\n\nApplications relying on an upstream reverse proxy, API gateway, ingress controller, or middleware to enforce exact path-based access controls can have those rules bypassed when the front layer forwards `/admin%0A` and Starlette dispatches it to `/admin` ([CWE-436](https://cwe.mitre.org/data/definitions/436.html)). Frameworks built on Starlette, such as FastAPI, are also affected.\n\nApplications that enforce authorization on endpoints or route dependencies rather than exact path matching are not affected.\n\n### Mitigation\n\nUpgrade to Starlette `1.11.1` or later. As defense in depth, do not rely solely on exact path-string comparisons in proxies or middleware for authorization.",
+      "published": "2026-12-19T06:41:38.533",
+      "cvss": 4.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155940"
     },
     {
-      "id": "CVE-2026-155920",
-      "summary": "llama.cpp b12658 through b13467 contains an out-of-bounds read and write vulnerability in deserialize_tensor() that allows unauthenticated remote attackers to bypass bounds checks using zero-stride quantized tensors. Attackers can send a GRAPH_COMPUTE request to ggml-rpc-server with a Q8_0 tensor whose nb[0] is 0 feeding a GGML_OP_DUP node to read and write server process memory.",
-      "published": "2026-12-18T21:18:30.093",
-      "cvss": 9.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155920"
+      "id": "CVE-2026-155716",
+      "summary": "A vulnerability in HPE Integrated\nLights-Out 7 (iLO 7) Firmware Update Manager (FUM)\u00a0 may allow an\nauthenticated privileged user\u00a0 to cause memory corruption, potentially\nleading to arbitrary code\nexecution or denial of service through a specially crafted firmware\npackage.",
+      "published": "2026-12-19T06:41:31.747",
+      "cvss": 9.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155716"
     },
     {
-      "id": "CVE-2026-155919",
-      "summary": "Lightpanda Browser 1.0.2 before 1.0.10 contains an integer overflow vulnerability in the WebCodecs AudioData constructor that allows attackers to bypass buffer length checks via wrapped size calculations. Attackers can serve a crafted page passing numberOfFrames and numberOfChannels of 2^31, then call AudioData.copyTo() with a large planeIndex to trigger an out-of-bounds read that crashes the shared browser process in CDP mode.",
-      "published": "2026-12-18T21:18:28.867",
-      "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155919"
+      "id": "CVE-2026-155715",
+      "summary": "A security vulnerability in HPE Integrated Lights-Out\n7 (iLO 7) in webserver privilege management may allow to potentially execute code with\nelevated permissions.",
+      "published": "2026-12-19T06:41:31.583",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155715"
     },
     {
-      "id": "CVE-2026-155918",
-      "summary": "Sudo 1.8.6 through 1.9.17p2 contains a privilege escalation vulnerability that allows local users to bypass site Defaults settings because sudo_sss_getdefs() treats failed SSSD cn=defaults queries as non-fatal. Users with an SSSD sudo rule can freeze their sudo process via the cgroup v2 freezer until sssd_sudo drops the connection, losing runas_default and running commands as root.",
-      "published": "2026-12-18T21:18:28.660",
-      "cvss": 7.0,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155918"
+      "id": "CVE-2026-155714",
+      "summary": "A security vulnerability in HPE Integrated Lights-Out\n7 (iLO 7) SSH configuration access controls may allow to\u00a0potentially execute code\nwith elevated permissions.",
+      "published": "2026-12-19T06:41:31.410",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155714"
     },
     {
-      "id": "CVE-2026-155917",
-      "summary": "ComfyUI-Easy-Use 1.3.6 through 1.4.2 contains an eval injection vulnerability in evaluate_formula() that allows attackers to execute Python code via formula widget values. Attackers can craft a workflow with easy simpleMath or easy simpleMathDual nodes that traverses object subclasses to reach the os module, executing code with ComfyUI process privileges.",
-      "published": "2026-12-18T21:18:28.460",
-      "cvss": 7.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155917"
+      "id": "CVE-2026-155713",
+      "summary": "A security vulnerability in HPE Integrated Lights-Out 7 (iLO 7) may allow an unauthorized access to protected firmware contents.",
+      "published": "2026-12-19T06:41:30.687",
+      "cvss": 6.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155713"
     },
     {
-      "id": "CVE-2026-155916",
-      "summary": "FastGPT 4.13.2 through 4.18.3 contains a CSV formula injection vulnerability in the exportLogs endpoint because chat variable columns bypass sanitizeCsvField and are written unchanged. Unauthenticated attackers with an anonymous share link can submit chat variable values beginning with formula characters like = that execute when team members open exported logs in spreadsheets.",
-      "published": "2026-12-18T21:18:28.260",
-      "cvss": 5.4,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155916"
+      "id": "CVE-2026-152009",
+      "summary": "Budibase is an open-source low-code platform. In affected versions before 4.0.0, the datasource plugin loader in packages/server/src/utilities/fileSystem/plugin.ts uses Node.js require() to load a plugin in the main server process after upload. An authenticated builder able to install a datasource plugin can cause its code to run with the server process's privileges, which may be root in the default container. Version 4.0.0 fixes the issue.",
+      "published": "2026-12-19T06:38:47.637",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152009"
     }
   ]
 }
