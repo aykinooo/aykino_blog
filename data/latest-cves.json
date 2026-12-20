@@ -1,7 +1,14 @@
 {
-  "generated_at": "2026-12-20T16:06:08+00:00",
+  "generated_at": "2026-12-20T19:59:59+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
+    {
+      "id": "CVE-2025-15704",
+      "summary": "The Countdown Timer & CountUp, Sales Countdown for WooCommerce WordPress plugin before 3.1.0 does not sanitise and escape some of its widget settings, which could allow high privilege users such as administrators to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed, for example in a multisite setup.",
+      "published": "2026-12-20T18:54:16.100",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-15704"
+    },
     {
       "id": "CVE-2026-155940",
       "summary": "### Summary\n\nStarlette's router accepted request paths with a trailing newline (`%0A`), allowing a request such as `/admin%0A` to match the `/admin` route.\n\n### Impact\n\nApplications relying on an upstream reverse proxy, API gateway, ingress controller, or middleware to enforce exact path-based access controls can have those rules bypassed when the front layer forwards `/admin%0A` and Starlette dispatches it to `/admin` ([CWE-436](https://cwe.mitre.org/data/definitions/436.html)). Frameworks built on Starlette, such as FastAPI, are also affected.\n\nApplications that enforce authorization on endpoints or route dependencies rather than exact path matching are not affected.\n\n### Mitigation\n\nUpgrade to Starlette `1.11.1` or later. As defense in depth, do not rely solely on exact path-string comparisons in proxies or middleware for authorization.",
@@ -36,13 +43,6 @@
       "published": "2026-12-19T06:41:30.687",
       "cvss": 6.2,
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155713"
-    },
-    {
-      "id": "CVE-2026-152009",
-      "summary": "Budibase is an open-source low-code platform. In affected versions before 4.0.0, the datasource plugin loader in packages/server/src/utilities/fileSystem/plugin.ts uses Node.js require() to load a plugin in the main server process after upload. An authenticated builder able to install a datasource plugin can cause its code to run with the server process's privileges, which may be root in the default container. Version 4.0.0 fixes the issue.",
-      "published": "2026-12-19T06:38:47.637",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152009"
     }
   ]
 }
