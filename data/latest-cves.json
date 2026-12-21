@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-21T15:03:53+00:00",
+  "generated_at": "2026-12-21T22:35:40+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-89291",
-      "summary": "In the Eclipse iceoryx dds gateway (iceoryx-gateway-dds: main, iceoryx: release_2.0), [DDS2IceoryxGateway::forward()](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/internal/gateway/dds_to_iox.inl#L61) consumes DDS samples only when the publisher loan call succeeds. When this call fails, for instance due to a corrupted DDS sample, the gateway runs an infinite busy-loop and effectively stops forwarding samples.",
-      "published": "2026-12-21T11:53:50.487",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89291"
+      "id": "CVE-2026-97710",
+      "summary": "aiosonic is a Python asyncio http and websockets client. In versions 1.0.2 and earlier, aiosonic serializes caller-supplied HTTP/1.1 header names and values without rejecting carriage returns or line feeds. An attacker whose input reaches those headers can insert additional headers or split the request, altering what the upstream server receives. Version 1.0.3 fixes the issue.",
+      "published": "2026-12-21T22:19:33.257",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97710"
     },
     {
-      "id": "CVE-2026-156418",
-      "summary": "FFmpeg 8.0 through 9.1 contains an improper output encoding vulnerability in run_transcription() in libavfilter/af_whisper.c that inserts the transcribed text into JSON records without escaping quotes, backslashes or control characters. In builds configured with --enable-whisper, attackers who supply speech audio to a whisper filter writing format=json output can make the transcript break out of the text string, producing malformed records or injecting forged fields and records into the output read by downstream applications.",
-      "published": "2026-12-21T09:51:04.577",
-      "cvss": 2.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156418"
+      "id": "CVE-2026-97709",
+      "summary": "aiosonic is a Python asyncio http and websockets client. In versions 1.0.2 and earlier, when aiosonic follows redirects to a different network location, its credential filter leaves caller-supplied Cookie and Proxy-Authorization headers intact. A server that controls the redirect can make the client send those session cookies or proxy credentials to an attacker-controlled destination. Version 1.0.3 fixes the issue.",
+      "published": "2026-12-21T22:19:33.073",
+      "cvss": 6.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97709"
     },
     {
-      "id": "CVE-2026-156417",
-      "summary": "FFmpeg 8.0 through 9.1 contains a heap buffer overflow vulnerability in filter_frame() in libavfilter/af_whisper.c that copies each whole input frame into the audio queue buffer, which is sized from the queue option, without checking that the frame fits. In builds configured with --enable-whisper, attackers who supply audio whose frames hold more samples than the configured queue, for example with a small queue value, can make the filter write past the heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
-      "published": "2026-12-21T09:51:04.383",
-      "cvss": 7.0,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156417"
+      "id": "CVE-2026-97703",
+      "summary": "Alchemy is an open source content management system engine written in Ruby on Rails. In affected versions across release lines (before 8.3.5; before 8.2.9; before 8.1.15; before 8.0.16), Alchemy CMS enforces the SelectView option list only in the authoring interface, then marks the stored single-select value as HTML-safe at render time. An authenticated CMS author can submit an out-of-list value and cause script to execute in visitors' browsers on the published page. Versions 8.3.5, 8.2.9, 8.1.15, and 8.0.16 fix the issue.",
+      "published": "2026-12-21T22:19:32.897",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97703"
     },
     {
-      "id": "CVE-2026-156416",
-      "summary": "FFmpeg 5.1 through 9.1 contains a heap out-of-bounds write vulnerability in blurdetect_config_input() in libavfilter/vf_blurdetect.c that sizes the block score array from the luma dimensions with floor division, while calculate_blur() counts chroma blocks from rounded-up plane and block sizes. Attackers who supply subsampled video with odd dimensions to a blurdetect filter configured with explicit block sizes and chroma planes can make the filter write block scores past the heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
-      "published": "2026-12-21T09:51:04.200",
-      "cvss": 7.0,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156416"
-    },
-    {
-      "id": "CVE-2026-156415",
-      "summary": "FFmpeg 4.0 through 9.1 contains an uncontrolled recursion vulnerability in load_colormap() in libavfilter/vf_paletteuse.c that ignores the failure of colormap_insert() when no palette entry is opaque enough, leaving a color tree whose root node refers to itself. Attackers who supply a palette in which every color is below the transparency threshold, together with video containing opaque pixels, can make colormap_nearest_node() recurse without end, exhausting the stack and crashing the process.",
-      "published": "2026-12-21T09:51:04.013",
+      "id": "CVE-2026-94559",
+      "summary": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, when nfdump opens a malformed capture file, its appendix parser trusts the record count and sizes without verifying that the records fit in their enclosing block. A zero-length record can leave the parser cursor unchanged, causing excessive processing and repeated error logging that deny service. Version 1.7.9 fixes the issue.",
+      "published": "2026-12-21T22:19:32.720",
       "cvss": 5.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156415"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94559"
     },
     {
-      "id": "CVE-2026-156414",
-      "summary": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read and write vulnerability in compute_min_row() and compute_max_row() in libavfilter/vf_morpho.c that use the step between chord lengths of the structuring element as an offset and copy length within lookup table rows sized for the main input width. Attackers who supply a structure input wider than the main video to the morpho filter can make it read and write before the allocated lookup table rows in erosion, dilation and the derived modes, corrupting heap memory and causing crashes or possibly code execution.",
-      "published": "2026-12-21T09:51:03.813",
-      "cvss": 7.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156414"
+      "id": "CVE-2026-94558",
+      "summary": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, when nfdump reads an untrusted legacy layout-v1 capture file, it treats the fixed-width identification field as a NUL-terminated string without checking for a terminator. An unterminated field can cause a stack out-of-bounds read and crash the reader. Version 1.7.9 fixes the issue.",
+      "published": "2026-12-21T22:19:32.543",
+      "cvss": 5.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94558"
+    },
+    {
+      "id": "CVE-2026-87010",
+      "summary": "rarfile is a Python module designed for RAR archive reading. In versions before 4.3, when rarfile parses an untrusted RAR3 archive, its legacy sub-block parser uses an unchecked archive-supplied size for an eager read before validating the header checksum. A malformed archive can exhaust process memory and interrupt any service that parses it. Version 4.4 fixes the issue.",
+      "published": "2026-12-21T22:19:32.173",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87010"
     }
   ]
 }
