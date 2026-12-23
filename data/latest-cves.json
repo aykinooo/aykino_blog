@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-23T07:11:47+00:00",
+  "generated_at": "2026-12-23T14:52:26+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-97220",
-      "summary": "The MStore API  WordPress plugin before 4.22.1 does not properly verify the identity of the user requesting a booking ticket, accepting an unverified value supplied in the request as the authenticated caller, which allows unauthenticated attackers to retrieve other users' paid booking tickets, including attendee personal data and the ticket's check-in code. This requires the site to run a Listeo-family  with the Listeo booking and ticket feature enabled.",
-      "published": "2026-12-23T06:18:22.013",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97220"
+      "id": "CVE-2026-19235",
+      "summary": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM allows SQL Injection.\n\nThis issue affects Kargo CRM: from 03.045 before 04.0268.",
+      "published": "2026-12-23T14:19:45.507",
+      "cvss": 9.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19235"
     },
     {
-      "id": "CVE-2026-97218",
-      "summary": "The MStore API  WordPress plugin before 4.22.1 does not perform any ownership or authorization check when returning a user's booking records, allowing unauthenticated attackers to retrieve any customer's bookings, including the booking contact's name, email address and phone number and the listing owner's contact details, and to enumerate them across the user base. This affects sites where the MStore API  WordPress plugin before 4.22.1's Listeo integration is active.",
-      "published": "2026-12-23T06:18:21.907",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97218"
+      "id": "CVE-2026-18339",
+      "summary": "A vulnerability in keras-team/keras version 3.14.1 allows an attacker to cause memory exhaustion in the KerasFileEditor by opening a maliciously crafted weights or model file. The vulnerability arises due to the file editor's unbounded memory allocation when processing untrusted files. The issue stems from the absence of decompression-ratio checks, lack of cumulative memory budget enforcement, and an integer overflow in size computation. This can lead to the allocation of gigabytes of memory from a small malicious file, potentially causing a denial-of-service (DoS) condition. This vulnerability impacts workflows that involve inspecting untrusted model files before loading them, as well as any tooling or continuous integration systems that process uploaded models.",
+      "published": "2026-12-23T14:19:45.303",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18339"
     },
     {
-      "id": "CVE-2026-97217",
-      "summary": "The MStore API  WordPress plugin before 4.22.1 does not perform authorisation or ownership checks on some of its booking-management REST routes, allowing unauthenticated users to cancel or permanently delete any booking on the site. This affects sites where the MStore API  WordPress plugin before 4.22.1's Listeo integration is active.",
-      "published": "2026-12-23T06:18:21.763",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97217"
+      "id": "CVE-2026-15364",
+      "summary": "NLTK versions up to 3.10.0-rc1 are affected by a vulnerability in the GDFA symmetrization routine for word alignments. The routine rescans the entire source-length-by-target-length grid on every growth round, and performs another full grid scan during a second pass. The grid dimensions are independent integer parameters that are not validated against the actual alignment contents, allowing attackers to supply large integers and trivial alignment data to force quadratic-time iterations. This can result in seconds to minutes of CPU usage per request, potentially blocking concurrent requests and taking the service offline. The vulnerability is classified under CWE-407: Inefficient Algorithmic Complexity.",
+      "published": "2026-12-23T14:19:45.140",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15364"
     },
     {
-      "id": "CVE-2026-96529",
-      "summary": "The Optimole  WordPress plugin before 4.2.15 does not properly escape user-supplied values before including them in a stylesheet it outputs on every page, allowing unauthenticated users to inject arbitrary CSS rules that persist per page and render for all visitors.",
-      "published": "2026-12-23T06:18:21.630",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96529"
+      "id": "CVE-2026-15363",
+      "summary": "NLTK version 3.10.0-rc1 contains a vulnerability in its categorized Markdown corpus reader, specifically in the blockquote and list readers. These readers perform quadratic-time operations when processing Markdown documents due to inefficient algorithmic complexity (CWE-407). For each top-level block in a document, the readers perform two full-list scans of the token list, which grows with the document size. This makes the processing time proportional to the square of the document size. A service that uses these readers to process untrusted or user-supplied Markdown can be subjected to a denial-of-service (DoS) attack, where crafted documents cause significant CPU usage, potentially taking the service offline. This vulnerability is exploitable without authentication, special configuration, or large payloads, making it a realistic threat for services handling user-generated Markdown content.",
+      "published": "2026-12-23T14:19:44.963",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15363"
     },
     {
-      "id": "CVE-2026-86613",
-      "summary": "The Download Manager WordPress plugin before 3.3.78, Download Manager WordPress plugin before 7.6.8 does not verify that a solved CAPTCHA challenge belongs to the package a temporary download link is issued for, nor that the selected package uses CAPTCHA protection at all, allowing unauthenticated attackers to download files from packages restricted to specific roles or protected by a password.",
-      "published": "2026-12-23T06:18:21.517",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86613"
+      "id": "CVE-2026-15225",
+      "summary": "A vulnerability in huggingface/transformers v5.12.1 allows path traversal via the `transformers_weights` configuration field in the `from_pretrained` method. The issue arises when a model configuration specifies a weights-filename field, which is joined onto the model directory and opened without proper validation. This allows a malicious local model directory to cause the loader to open checkpoint-format files outside the model directory. The vulnerability can lead to cross-tenant weight disclosure in multi-tenant model hosting scenarios, weight-source confusion, out-of-directory checkpoint reads, and filesystem reconnaissance through a file-existence oracle for arbitrary checkpoint-format paths.",
+      "published": "2026-12-23T14:19:44.783",
+      "cvss": 2.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15225"
     },
     {
-      "id": "CVE-2026-85039",
-      "summary": "The Massive Cryptocurrency Widgets | Crypto Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'default_currency_format[symbol]' Parameter in all versions up to, and including, 3.3.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The save_settings() function also lacks nonce verification, meaning a logged-in attacker or a logged-in victim tricked via CSRF can store the malicious payload without a valid nonce; however, because the hook requires an authenticated session, unauthenticated visitors cannot exploit this vector directly.",
-      "published": "2026-12-23T06:18:21.317",
-      "cvss": 7.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85039"
+      "id": "CVE-2026-15224",
+      "summary": "huggingface/transformers versions 5.11.0 through 5.12.0 are vulnerable to arbitrary file read due to improper handling of `tokenizer_config.json` in the `AutoTokenizer.from_pretrained` method. An attacker can inject malicious file paths into the `tokenizer_config.json` file, causing the library to read arbitrary local files when loading a tokenizer. This vulnerability can be exploited without requiring `trust_remote_code=True`, allowing attackers to probe file existence, disclose sensitive file contents, or cause denial of service by targeting large or special files. The issue is resolved in version 5.13.0.",
+      "published": "2026-12-23T14:19:44.570",
+      "cvss": 5.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15224"
     }
   ]
 }
