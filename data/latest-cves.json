@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-24T16:26:28+00:00",
+  "generated_at": "2026-12-24T21:57:40+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-159511",
-      "summary": "Rebacklogs before 4.3.5 contains a missing authorization vulnerability in TicketsController, SprintsController, ProjectTicketStatusesController and ProjectTicketCategoriesController that allows authenticated non-members to access private projects by supplying record or project ids. Attackers can read private tickets, comments and history, list open sprints and backlog stories, and delete ticket statuses and categories.",
-      "published": "2026-12-24T16:19:06.940",
-      "cvss": 7.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159511"
+      "id": "CVE-2026-159582",
+      "summary": "Argo CD 1.8.0 before 2.5.0 contains an improper link resolution vulnerability in the repo-server, which reads parameter override files (.argocd-source.yaml and .argocd-source-<app-name>.yaml) without checking whether they are symlinks pointing outside the repository. An attacker with push access to a repository used by an Application can symlink an override file to a YAML file elsewhere on the repo-server, such as another repository's checkout, merging its values into the Application's parameters where they are visible to anyone who can view the Application.",
+      "published": "2026-12-24T21:18:09.423",
+      "cvss": 4.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159582"
     },
     {
-      "id": "CVE-2026-159510",
-      "summary": "treg (tools-registry) 0.1.0 before 0.28.0 contains an argument injection vulnerability in run_tool_server() that allows authenticated org members to execute commands by bypassing catalog deny patterns. Attackers with tool-registration rights can send POST /run with subcommands like doppler run to an allow-listed CLI, launching arbitrary programs as the treg server user.",
-      "published": "2026-12-24T16:19:06.710",
-      "cvss": 8.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159510"
+      "id": "CVE-2026-159581",
+      "summary": "Argo CD from 1.3.0 before 2.6.13 and 2.7.0 before 2.7.8 adds every registered Helm repository to the Helm configuration when building chart dependencies, so a single broken repository entry breaks Helm dependency builds for all projects. A user who can register a Helm repository, including a project-scoped one, can add a duplicate-named repository or one whose index.yaml has a non-semver version, stopping other teams' Helm applications from generating manifests and syncing.",
+      "published": "2026-12-24T21:18:09.197",
+      "cvss": 6.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159581"
     },
     {
-      "id": "CVE-2026-159509",
-      "summary": "qm 0.1.2 before 0.1.15 contains an incorrect authorization vulnerability in isAdminContentRead() that fails to restrict agent-initiated admin reads of GET /v1/admin/scopes. When an org admin asks the agent to list scopes in a shared channel, listAdminScopes() leaks private direct-message previews as lastMessage, exposing them to non-admin channel members.",
-      "published": "2026-12-24T16:19:06.483",
-      "cvss": 3.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159509"
+      "id": "CVE-2026-159580",
+      "summary": "Argo CD from 2.8.0 before 2.10.0 fails to enforce the --allowed-scm-providers allowlist for Bitbucket Cloud and Azure DevOps pull request generators. Non-admin users who can manage ApplicationSets can point generators at attacker-controlled hosts with a tokenRef to leak secrets like argocd-secret and mint admin tokens.",
+      "published": "2026-12-24T21:18:09.010",
+      "cvss": 8.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159580"
     },
     {
-      "id": "CVE-2026-159508",
-      "summary": "RuView wifi-densepose-sensing-server 0.3.1 through 0.3.4 contains a missing authentication vulnerability in the require_bearer() middleware that leaves streaming endpoints unprotected when RUVIEW_API_TOKEN is set. Unauthenticated network attackers can connect to /ws/sensing or the exempted /api/v1/stream/pose endpoint to read live presence, pose and vital-sign streams.",
-      "published": "2026-12-24T16:19:06.233",
+      "id": "CVE-2026-159579",
+      "summary": "Argo CD 2.4.0 and later 2.x versions, 3.x before 3.3.19, 3.4.x before 3.4.13, 3.5.x before 3.5.7, and 3.6.0 pre-releases expose cluster credentials because the ApplicationSet cluster generator passes the kubectl.kubernetes.io/last-applied-configuration annotation of cluster Secrets to templates as a parameter. A user who can create or update ApplicationSets and read the generated Applications can copy this annotation into a field such as spec.info to obtain registered clusters' credentials.",
+      "published": "2026-12-24T21:18:08.827",
+      "cvss": 7.7,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159579"
+    },
+    {
+      "id": "CVE-2026-159578",
+      "summary": "Argo CD from 2.2.0 before 2.13.0 exposes unauthenticated Go pprof endpoints under /debug/pprof/ on the application controller and API server metrics ports. Attackers with in-cluster network access can download CPU and heap profiles containing sensitive runtime data and trigger resource-consuming profiling.",
+      "published": "2026-12-24T21:18:08.650",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159578"
+    },
+    {
+      "id": "CVE-2026-159577",
+      "summary": "Argo CD from 0.4.0 before 3.1.0 contains an improper array index validation in getURLRegex in util/webhook, which indexes past the end of an empty string when a webhook push event's repository URL has no path. Unauthenticated attackers can send a single unsigned push event to /api/webhook, triggering an unrecovered panic in a webhook worker goroutine that crashes argocd-server.",
+      "published": "2026-12-24T21:18:08.470",
       "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159508"
-    },
-    {
-      "id": "CVE-2026-159507",
-      "summary": "thc-ipv6 through 3.8 contains a buffer underwrite vulnerability in check_packets() in trace6.c that allows remote attackers to write before the rmtu array by supplying a zero hop position. Attackers can answer trace6 probes in tunnel detection mode with a crafted ICMPv6 Packet Too Big message to write a chosen four-byte value, corrupting memory and crashing trace6.",
-      "published": "2026-12-24T16:19:05.990",
-      "cvss": 4.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159507"
-    },
-    {
-      "id": "CVE-2026-159506",
-      "summary": "snac2 through 2.97 contains an HTML injection vulnerability in html_entry() and html_notifications() that renders unsanitized EmojiReact shortnames as raw HTML. Attackers controlling a federated ActivityPub server can react with shortnames containing HTML such as meta refresh tags to redirect viewers to attacker-chosen pages.",
-      "published": "2026-12-24T16:19:05.737",
-      "cvss": 4.7,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159506"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159577"
     }
   ]
 }
