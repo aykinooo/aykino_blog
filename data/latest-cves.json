@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-24T01:24:05+00:00",
+  "generated_at": "2026-12-24T08:46:52+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-83604",
-      "summary": "SNClient (Secure Naemon Client) is a general-purpose monitoring agent designed as an alternative to NRPE and NSClient++. In versions 0.44 and earlier, a low-privileged local user who can identify SNClient's predictable HTTP configuration cache file can poison it. On reload or restart, SNClient accepts the existing cached contents if it cannot refresh the shared file, letting the user change effective monitoring configuration or prevent startup. Network listeners, authentication settings, and module settings can be changed through the injected configuration. Version 0.45 fixes the issue.",
-      "published": "2026-12-24T01:18:08.303",
-      "cvss": 5.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83604"
-    },
-    {
-      "id": "CVE-2026-159197",
-      "summary": "Forgejo before 15.0.15 and 16.x before 17.0.5, when a trusted CA is configured, allows SSH access to unintended user accounts because of mishandling of the sharing of a single database table across disparate SSH-related objects.",
-      "published": "2026-12-24T01:18:08.097",
-      "cvss": 4.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159197"
-    },
-    {
-      "id": "CVE-2026-159196",
-      "summary": "In Forgejo before 15.0.15 and 16.x before 17.0.5, the search implementation (for bleve, elasticsearch, and meilisearch) allows information to be revealed about an issue in a public repository with a private owner.",
-      "published": "2026-12-24T01:18:07.880",
-      "cvss": 3.7,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159196"
-    },
-    {
-      "id": "CVE-2026-159195",
-      "summary": "orgejo before 15.0.15 and 16.x before 17.0.5 does not prevent symlink attacks that are associated with writes inside a temporary directory during repository initialization.",
-      "published": "2026-12-24T01:18:07.650",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159195"
-    },
-    {
-      "id": "CVE-2026-159194",
-      "summary": "Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull_request_target event (with access to repository secrets) because a pull request can be created with an unintended Git reference as a base branch, as exploited in the wild in December 2026.",
-      "published": "2026-12-24T01:18:07.420",
-      "cvss": 9.9,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159194"
-    },
-    {
-      "id": "CVE-2026-158693",
-      "summary": "URI::Template versions from 0.14_01 before 0.25 for Perl allow checks on template values to be bypassed via NFKC normalization before percent-encoding.\n\nURI::Template expands URI templates (RFC 6570).\n\nVariable values and list elements are NFKC-normalized before they are percent-encoded. A character with an ASCII compatibility form is emitted as that ASCII text, not as its percent-encoded UTF-8 octets. U+2025 expands to \"..\", and fullwidth letters expand to ASCII letters. RFC 6570 has no such step.\n\nAn application that checks a value and then expands it sends a different value from the one it checked. An attacker can get \"..\", a reserved name or another user's identifier past a check that rejects them.",
-      "published": "2026-12-24T01:18:07.043",
+      "id": "CVE-2026-159263",
+      "summary": "LacusCore, the capture engine used by Lacus and Lookyloo, includes an 'only_global_lookups' setting (enabled by default) that is intended to prevent server-side captures of private or loopback IP addresses. In affected versions the guard that enforces this setting is conditioned on the absence of a user-supplied proxy: the private-IP check is skipped entirely whenever a proxy object is present in the capture request. An unauthenticated remote attacker who can submit a capture job (e.g. via the /submit endpoint) can therefore supply a proxy whose server address resolves to a loopback or private-range host, or supply a proxy object with a 'bypass' entry naming an internal host so that the headless browser connects to it directly. The capture engine then fetches the internal resource on the attacker's behalf and returns the resulting page content, HAR archive, and screenshot through the normal export endpoints. This constitutes a Server-Side Request Forgery that allows anonymous disclosure of services reachable only from the Lookyloo server or its internal network, such as unauthenticated admin interfaces or cloud instance-metadata endpoints. No authentication, special configuration changes, or user interaction are required; the default configuration is sufficient. The vulnerability affects LacusCore prior to 1.28.10 and the dependent Lacus and Lookyloo applications that bundle it.",
+      "published": "2026-12-24T08:19:33.613",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158693"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263"
+    },
+    {
+      "id": "CVE-2026-159262",
+      "summary": "The ProxySettings Pydantic model in lookyloo-models accepted a user-supplied 'bypass' field that was passed through to Playwright's browser context as a list of hosts to access without the configured proxy. Lookyloo's only_global_lookups setting (enabled by default) is intended to prevent capture of URLs pointing to private or internal IP addresses such as 127.0.0.1. However, this validation is skipped when a proxy is provided in the capture request. An unauthenticated remote attacker could exploit this by submitting a capture request to the /submit endpoint with a proxy configuration that includes a 'bypass' value set to an internal hostname or IP address (e.g., 127.0.0.1). This causes Playwright to connect directly to the internal service without routing through the proxy, bypassing the private-IP restriction. The attacker can then retrieve the response content, HAR data, and screenshots of the internal page via the /bin/<uuid>/export endpoint. This allows reading pages from services that are only reachable from the Lookyloo server or its internal network, including cloud metadata endpoints and unauthenticated admin interfaces. The vulnerability affects Lookyloo v1.43.2 with LacusCore 1.28.4 and the develop branch at commit 4173b6e with LacusCore 1.28.8, using default settings.",
+      "published": "2026-12-24T08:19:33.410",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159262"
+    },
+    {
+      "id": "CVE-2026-159260",
+      "summary": "Lookyloo's CapturesIndex._build_cname_chain function in lookyloo/capturecache.py resolves CNAME chains by iterating over a dictionary of known CNAME mappings using an unbounded while True loop. The loop lacks both a visited-hostname set and a maximum chain length cap. When DNS responses produce a cycle \u2014 for example, when A-record and AAAA-record lookups for two hostnames yield mutual CNAME targets (a.example.test CNAME b.example.test and b.example.test CNAME a.example.test) \u2014 the loop never terminates. Because _build_cname_chain is called after the SIGALRM-based timeout context has already exited, the capture timeout does not interrupt the infinite loop. The result is unbounded memory growth until the process is terminated by the OOM killer. The background capture-indexing worker repeatedly crashes when processing the affected capture, causing a persistent denial of service. The vulnerability is reachable through unauthenticated capture submission endpoints when the attacker controls DNS for domains included in submitted captures.",
+      "published": "2026-12-24T08:19:33.207",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159260"
+    },
+    {
+      "id": "CVE-2026-159259",
+      "summary": "MISP is vulnerable to a reflected cross-site scripting (XSS) attack through the request path in its page layout templates. The default and dashboard layout files (app/View/Layouts/default.ctp and app/View/Layouts/dashboard.ctp) construct a JavaScript variable named \"here\" from the current request's base URL, controller, and action parameters, and embed it into an inline <script> block using PHP's json_encode() with the JSON_UNESCAPED_SLASHES flag. This flag suppresses forward-slash escaping but does not escape the \"<\" and \">\" characters. When a request is made with a crafted URL path containing HTML/JavaScript metacharacters (such as \"</script>\"), the value can terminate the inline script block, allowing an attacker to inject arbitrary HTML and execute JavaScript in the context of the victim's browser. The commit message indicates this can be triggered on a 404 (not found) page, where the controller and action parameters reflect the requested path. The vulnerability is reflected because the payload is contained in the request URL and rendered back in the HTTP response. An attacker can exploit this by crafting a malicious URL and persuading a victim to visit it. Successful exploitation allows execution of arbitrary JavaScript in the victim's browser context, potentially leading to session hijacking, unauthorized actions performed on behalf of the victim, and theft of sensitive data. The actual impact depends on the privileges of the victim who visits the crafted URL.",
+      "published": "2026-12-24T08:19:32.973",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159259"
+    },
+    {
+      "id": "CVE-2026-152345",
+      "summary": "Missing Authorization vulnerability in ThemeGrill Masteriyo - LMS learning-management-system allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Masteriyo - LMS: from n/a before 3.5.3.",
+      "published": "2026-12-24T08:19:32.340",
+      "cvss": 4.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152345"
+    },
+    {
+      "id": "CVE-2026-107883",
+      "summary": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 stores its user truststore at a path relative to the working directory, typically the installation directory, and does not restrict the file's permissions. On a shared system where other local users can write to that directory, a local attacker can replace the truststore that other users of the launcher rely on.",
+      "published": "2026-12-24T08:19:32.170",
+      "cvss": 3.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107883"
     }
   ]
 }
