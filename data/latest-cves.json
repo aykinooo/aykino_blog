@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-24T08:46:52+00:00",
+  "generated_at": "2026-12-24T16:26:28+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-159263",
-      "summary": "LacusCore, the capture engine used by Lacus and Lookyloo, includes an 'only_global_lookups' setting (enabled by default) that is intended to prevent server-side captures of private or loopback IP addresses. In affected versions the guard that enforces this setting is conditioned on the absence of a user-supplied proxy: the private-IP check is skipped entirely whenever a proxy object is present in the capture request. An unauthenticated remote attacker who can submit a capture job (e.g. via the /submit endpoint) can therefore supply a proxy whose server address resolves to a loopback or private-range host, or supply a proxy object with a 'bypass' entry naming an internal host so that the headless browser connects to it directly. The capture engine then fetches the internal resource on the attacker's behalf and returns the resulting page content, HAR archive, and screenshot through the normal export endpoints. This constitutes a Server-Side Request Forgery that allows anonymous disclosure of services reachable only from the Lookyloo server or its internal network, such as unauthenticated admin interfaces or cloud instance-metadata endpoints. No authentication, special configuration changes, or user interaction are required; the default configuration is sufficient. The vulnerability affects LacusCore prior to 1.28.10 and the dependent Lacus and Lookyloo applications that bundle it.",
-      "published": "2026-12-24T08:19:33.613",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263"
+      "id": "CVE-2026-159511",
+      "summary": "Rebacklogs before 4.3.5 contains a missing authorization vulnerability in TicketsController, SprintsController, ProjectTicketStatusesController and ProjectTicketCategoriesController that allows authenticated non-members to access private projects by supplying record or project ids. Attackers can read private tickets, comments and history, list open sprints and backlog stories, and delete ticket statuses and categories.",
+      "published": "2026-12-24T16:19:06.940",
+      "cvss": 7.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159511"
     },
     {
-      "id": "CVE-2026-159262",
-      "summary": "The ProxySettings Pydantic model in lookyloo-models accepted a user-supplied 'bypass' field that was passed through to Playwright's browser context as a list of hosts to access without the configured proxy. Lookyloo's only_global_lookups setting (enabled by default) is intended to prevent capture of URLs pointing to private or internal IP addresses such as 127.0.0.1. However, this validation is skipped when a proxy is provided in the capture request. An unauthenticated remote attacker could exploit this by submitting a capture request to the /submit endpoint with a proxy configuration that includes a 'bypass' value set to an internal hostname or IP address (e.g., 127.0.0.1). This causes Playwright to connect directly to the internal service without routing through the proxy, bypassing the private-IP restriction. The attacker can then retrieve the response content, HAR data, and screenshots of the internal page via the /bin/<uuid>/export endpoint. This allows reading pages from services that are only reachable from the Lookyloo server or its internal network, including cloud metadata endpoints and unauthenticated admin interfaces. The vulnerability affects Lookyloo v1.43.2 with LacusCore 1.28.4 and the develop branch at commit 4173b6e with LacusCore 1.28.8, using default settings.",
-      "published": "2026-12-24T08:19:33.410",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159262"
+      "id": "CVE-2026-159510",
+      "summary": "treg (tools-registry) 0.1.0 before 0.28.0 contains an argument injection vulnerability in run_tool_server() that allows authenticated org members to execute commands by bypassing catalog deny patterns. Attackers with tool-registration rights can send POST /run with subcommands like doppler run to an allow-listed CLI, launching arbitrary programs as the treg server user.",
+      "published": "2026-12-24T16:19:06.710",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159510"
     },
     {
-      "id": "CVE-2026-159260",
-      "summary": "Lookyloo's CapturesIndex._build_cname_chain function in lookyloo/capturecache.py resolves CNAME chains by iterating over a dictionary of known CNAME mappings using an unbounded while True loop. The loop lacks both a visited-hostname set and a maximum chain length cap. When DNS responses produce a cycle \u2014 for example, when A-record and AAAA-record lookups for two hostnames yield mutual CNAME targets (a.example.test CNAME b.example.test and b.example.test CNAME a.example.test) \u2014 the loop never terminates. Because _build_cname_chain is called after the SIGALRM-based timeout context has already exited, the capture timeout does not interrupt the infinite loop. The result is unbounded memory growth until the process is terminated by the OOM killer. The background capture-indexing worker repeatedly crashes when processing the affected capture, causing a persistent denial of service. The vulnerability is reachable through unauthenticated capture submission endpoints when the attacker controls DNS for domains included in submitted captures.",
-      "published": "2026-12-24T08:19:33.207",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159260"
+      "id": "CVE-2026-159509",
+      "summary": "qm 0.1.2 before 0.1.15 contains an incorrect authorization vulnerability in isAdminContentRead() that fails to restrict agent-initiated admin reads of GET /v1/admin/scopes. When an org admin asks the agent to list scopes in a shared channel, listAdminScopes() leaks private direct-message previews as lastMessage, exposing them to non-admin channel members.",
+      "published": "2026-12-24T16:19:06.483",
+      "cvss": 3.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159509"
     },
     {
-      "id": "CVE-2026-159259",
-      "summary": "MISP is vulnerable to a reflected cross-site scripting (XSS) attack through the request path in its page layout templates. The default and dashboard layout files (app/View/Layouts/default.ctp and app/View/Layouts/dashboard.ctp) construct a JavaScript variable named \"here\" from the current request's base URL, controller, and action parameters, and embed it into an inline <script> block using PHP's json_encode() with the JSON_UNESCAPED_SLASHES flag. This flag suppresses forward-slash escaping but does not escape the \"<\" and \">\" characters. When a request is made with a crafted URL path containing HTML/JavaScript metacharacters (such as \"</script>\"), the value can terminate the inline script block, allowing an attacker to inject arbitrary HTML and execute JavaScript in the context of the victim's browser. The commit message indicates this can be triggered on a 404 (not found) page, where the controller and action parameters reflect the requested path. The vulnerability is reflected because the payload is contained in the request URL and rendered back in the HTTP response. An attacker can exploit this by crafting a malicious URL and persuading a victim to visit it. Successful exploitation allows execution of arbitrary JavaScript in the victim's browser context, potentially leading to session hijacking, unauthorized actions performed on behalf of the victim, and theft of sensitive data. The actual impact depends on the privileges of the victim who visits the crafted URL.",
-      "published": "2026-12-24T08:19:32.973",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159259"
+      "id": "CVE-2026-159508",
+      "summary": "RuView wifi-densepose-sensing-server 0.3.1 through 0.3.4 contains a missing authentication vulnerability in the require_bearer() middleware that leaves streaming endpoints unprotected when RUVIEW_API_TOKEN is set. Unauthenticated network attackers can connect to /ws/sensing or the exempted /api/v1/stream/pose endpoint to read live presence, pose and vital-sign streams.",
+      "published": "2026-12-24T16:19:06.233",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159508"
     },
     {
-      "id": "CVE-2026-152345",
-      "summary": "Missing Authorization vulnerability in ThemeGrill Masteriyo - LMS learning-management-system allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Masteriyo - LMS: from n/a before 3.5.3.",
-      "published": "2026-12-24T08:19:32.340",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152345"
+      "id": "CVE-2026-159507",
+      "summary": "thc-ipv6 through 3.8 contains a buffer underwrite vulnerability in check_packets() in trace6.c that allows remote attackers to write before the rmtu array by supplying a zero hop position. Attackers can answer trace6 probes in tunnel detection mode with a crafted ICMPv6 Packet Too Big message to write a chosen four-byte value, corrupting memory and crashing trace6.",
+      "published": "2026-12-24T16:19:05.990",
+      "cvss": 4.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159507"
     },
     {
-      "id": "CVE-2026-107883",
-      "summary": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 stores its user truststore at a path relative to the working directory, typically the installation directory, and does not restrict the file's permissions. On a shared system where other local users can write to that directory, a local attacker can replace the truststore that other users of the launcher rely on.",
-      "published": "2026-12-24T08:19:32.170",
-      "cvss": 3.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107883"
+      "id": "CVE-2026-159506",
+      "summary": "snac2 through 2.97 contains an HTML injection vulnerability in html_entry() and html_notifications() that renders unsanitized EmojiReact shortnames as raw HTML. Attackers controlling a federated ActivityPub server can react with shortnames containing HTML such as meta refresh tags to redirect viewers to attacker-chosen pages.",
+      "published": "2026-12-24T16:19:05.737",
+      "cvss": 4.7,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159506"
     }
   ]
 }
