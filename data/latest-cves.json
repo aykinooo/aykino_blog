@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-23T14:52:26+00:00",
+  "generated_at": "2026-12-24T01:24:05+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-19235",
-      "summary": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Mysoft Dijital D\u00f6n\u00fc\u015f\u00fcm A.\u015e. Kargo CRM allows SQL Injection.\n\nThis issue affects Kargo CRM: from 03.045 before 04.0268.",
-      "published": "2026-12-23T14:19:45.507",
-      "cvss": 9.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19235"
+      "id": "CVE-2026-83604",
+      "summary": "SNClient (Secure Naemon Client) is a general-purpose monitoring agent designed as an alternative to NRPE and NSClient++. In versions 0.44 and earlier, a low-privileged local user who can identify SNClient's predictable HTTP configuration cache file can poison it. On reload or restart, SNClient accepts the existing cached contents if it cannot refresh the shared file, letting the user change effective monitoring configuration or prevent startup. Network listeners, authentication settings, and module settings can be changed through the injected configuration. Version 0.45 fixes the issue.",
+      "published": "2026-12-24T01:18:08.303",
+      "cvss": 5.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83604"
     },
     {
-      "id": "CVE-2026-18339",
-      "summary": "A vulnerability in keras-team/keras version 3.14.1 allows an attacker to cause memory exhaustion in the KerasFileEditor by opening a maliciously crafted weights or model file. The vulnerability arises due to the file editor's unbounded memory allocation when processing untrusted files. The issue stems from the absence of decompression-ratio checks, lack of cumulative memory budget enforcement, and an integer overflow in size computation. This can lead to the allocation of gigabytes of memory from a small malicious file, potentially causing a denial-of-service (DoS) condition. This vulnerability impacts workflows that involve inspecting untrusted model files before loading them, as well as any tooling or continuous integration systems that process uploaded models.",
-      "published": "2026-12-23T14:19:45.303",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18339"
+      "id": "CVE-2026-159197",
+      "summary": "Forgejo before 15.0.15 and 16.x before 17.0.5, when a trusted CA is configured, allows SSH access to unintended user accounts because of mishandling of the sharing of a single database table across disparate SSH-related objects.",
+      "published": "2026-12-24T01:18:08.097",
+      "cvss": 4.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159197"
     },
     {
-      "id": "CVE-2026-15364",
-      "summary": "NLTK versions up to 3.10.0-rc1 are affected by a vulnerability in the GDFA symmetrization routine for word alignments. The routine rescans the entire source-length-by-target-length grid on every growth round, and performs another full grid scan during a second pass. The grid dimensions are independent integer parameters that are not validated against the actual alignment contents, allowing attackers to supply large integers and trivial alignment data to force quadratic-time iterations. This can result in seconds to minutes of CPU usage per request, potentially blocking concurrent requests and taking the service offline. The vulnerability is classified under CWE-407: Inefficient Algorithmic Complexity.",
-      "published": "2026-12-23T14:19:45.140",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15364"
+      "id": "CVE-2026-159196",
+      "summary": "In Forgejo before 15.0.15 and 16.x before 17.0.5, the search implementation (for bleve, elasticsearch, and meilisearch) allows information to be revealed about an issue in a public repository with a private owner.",
+      "published": "2026-12-24T01:18:07.880",
+      "cvss": 3.7,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159196"
     },
     {
-      "id": "CVE-2026-15363",
-      "summary": "NLTK version 3.10.0-rc1 contains a vulnerability in its categorized Markdown corpus reader, specifically in the blockquote and list readers. These readers perform quadratic-time operations when processing Markdown documents due to inefficient algorithmic complexity (CWE-407). For each top-level block in a document, the readers perform two full-list scans of the token list, which grows with the document size. This makes the processing time proportional to the square of the document size. A service that uses these readers to process untrusted or user-supplied Markdown can be subjected to a denial-of-service (DoS) attack, where crafted documents cause significant CPU usage, potentially taking the service offline. This vulnerability is exploitable without authentication, special configuration, or large payloads, making it a realistic threat for services handling user-generated Markdown content.",
-      "published": "2026-12-23T14:19:44.963",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15363"
+      "id": "CVE-2026-159195",
+      "summary": "orgejo before 15.0.15 and 16.x before 17.0.5 does not prevent symlink attacks that are associated with writes inside a temporary directory during repository initialization.",
+      "published": "2026-12-24T01:18:07.650",
+      "cvss": 6.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159195"
     },
     {
-      "id": "CVE-2026-15225",
-      "summary": "A vulnerability in huggingface/transformers v5.12.1 allows path traversal via the `transformers_weights` configuration field in the `from_pretrained` method. The issue arises when a model configuration specifies a weights-filename field, which is joined onto the model directory and opened without proper validation. This allows a malicious local model directory to cause the loader to open checkpoint-format files outside the model directory. The vulnerability can lead to cross-tenant weight disclosure in multi-tenant model hosting scenarios, weight-source confusion, out-of-directory checkpoint reads, and filesystem reconnaissance through a file-existence oracle for arbitrary checkpoint-format paths.",
-      "published": "2026-12-23T14:19:44.783",
-      "cvss": 2.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15225"
+      "id": "CVE-2026-159194",
+      "summary": "Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull_request_target event (with access to repository secrets) because a pull request can be created with an unintended Git reference as a base branch, as exploited in the wild in December 2026.",
+      "published": "2026-12-24T01:18:07.420",
+      "cvss": 9.9,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159194"
     },
     {
-      "id": "CVE-2026-15224",
-      "summary": "huggingface/transformers versions 5.11.0 through 5.12.0 are vulnerable to arbitrary file read due to improper handling of `tokenizer_config.json` in the `AutoTokenizer.from_pretrained` method. An attacker can inject malicious file paths into the `tokenizer_config.json` file, causing the library to read arbitrary local files when loading a tokenizer. This vulnerability can be exploited without requiring `trust_remote_code=True`, allowing attackers to probe file existence, disclose sensitive file contents, or cause denial of service by targeting large or special files. The issue is resolved in version 5.13.0.",
-      "published": "2026-12-23T14:19:44.570",
-      "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15224"
+      "id": "CVE-2026-158693",
+      "summary": "URI::Template versions from 0.14_01 before 0.25 for Perl allow checks on template values to be bypassed via NFKC normalization before percent-encoding.\n\nURI::Template expands URI templates (RFC 6570).\n\nVariable values and list elements are NFKC-normalized before they are percent-encoded. A character with an ASCII compatibility form is emitted as that ASCII text, not as its percent-encoded UTF-8 octets. U+2025 expands to \"..\", and fullwidth letters expand to ASCII letters. RFC 6570 has no such step.\n\nAn application that checks a value and then expands it sends a different value from the one it checked. An attacker can get \"..\", a reserved name or another user's identifier past a check that rejects them.",
+      "published": "2026-12-24T01:18:07.043",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158693"
     }
   ]
 }
