@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-27T07:07:33+00:00",
+  "generated_at": "2026-12-27T14:29:28+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-55821",
-      "summary": "MinIO AIStor from RELEASE.2022-10-02T19-29-29Z and before RELEASE.2026-08-07T18-34-35Z evaluates the s3:ExistingObjectTag policy condition for the PutObjectTagging operation against the tag payload supplied by the caller, the new tags being applied, instead of the tags stored on the object. A caller permitted to call PutObjectTagging under an IAM policy, or anonymously where a bucket policy grants it, can include tag entries in the request to satisfy an allow condition or avoid a deny condition based on s3:ExistingObjectTag, regardless of the tags actually stored on the object. RELEASE.2026-06-06T02-44-06Z was an incomplete fix: a payload tag with a crafted key could still set s3:ExistingObjectTag. This is the write-path counterpart of CVE-2026-55813.",
-      "published": "2026-12-27T06:18:09.433",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55821"
+      "id": "CVE-2026-160584",
+      "summary": "ECC (ecc-universal) 1.10.0 before 2.2.2 contains an OS command injection vulnerability in scripts/hooks/mcp-health-check.js that allows attackers to run shell commands via unsanitized MCP server names. Attackers using prompt injection can trigger a failing MCP call whose server name contains shell metacharacters, which reconnectCommand() inserts into ECC_MCP_RECONNECT_COMMAND for spawnSync execution as the user.",
+      "published": "2026-12-27T14:19:52.240",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160584"
     },
     {
-      "id": "CVE-2026-55820",
-      "summary": "MinIO AIStor from RELEASE.2017-09-29T19-16-56Z and before RELEASE.2026-06-06T02-44-06Z evaluates the aws:SourceIp policy condition against a client address taken from the X-Forwarded-For, X-Real-IP and RFC 7239 Forwarded request headers without verifying that those headers were set by a trusted upstream proxy; releases before RELEASE.2018-03-12T21-25-28Z read only X-Real-IP. A caller who can reach the S3 or administrative API can put an arbitrary address in one of these headers so that aws:SourceIp conditions in IAM policies, which authorize authenticated requests, or in bucket policies, which authorize anonymous requests, are evaluated against the forged address, satisfying IP-based allow conditions and evading IP-based deny conditions. The caller's identity and permissions are otherwise unchanged, so the issue lets a caller exercise existing permissions from a network location the policy was written to exclude. Upgrading to RELEASE.2026-06-06T02-44-06Z does not by itself change this behavior: that release adds a trusted_upstream_proxies setting (MINIO_API_TRUSTED_UPSTREAM_PROXIES), and until it is configured, forwarded headers are still trusted as in earlier releases.",
-      "published": "2026-12-27T06:18:09.227",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55820"
+      "id": "CVE-2026-160583",
+      "summary": "CyberPanel through 3.0.22 contains an authorization bypass vulnerability in IncBackups/views.py handlers that allows authenticated users to manipulate other accounts' backup schedules by submitting arbitrary job IDs and website names. Attackers with the Schedule Backup permission can modify or delete schedules via saveChanges, removeSite and addWebsite, attaching any website to their own job to exfiltrate its backup to an attacker-controlled destination.",
+      "published": "2026-12-27T14:19:52.040",
+      "cvss": 7.6,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160583"
     },
     {
-      "id": "CVE-2026-55819",
-      "summary": "MinIO AIStor from RELEASE.2019-08-29T00-25-01Z and before RELEASE.2026-05-28T20-50-32Z allows SSRF because it does not restrict the destination address of the URL fetched by its administrative server-update operation. An administrator authorized for that operation (admin:ServerUpdate) can make the server send requests to arbitrary network destinations, including hosts the caller cannot otherwise reach. When a destination returned a successful (HTTP 200) response that was not a valid release descriptor, the server included the response body in the error returned to the caller, so the content of those responses could be read. On a cloud instance that exposes an unauthenticated link-local instance-metadata service (IMDSv1), this allowed the instance's role credentials to be retrieved and returned to the caller. The fix in RELEASE.2026-05-28T20-50-32Z refuses only link-local, unspecified and multicast destinations; loopback and private-network destinations remain reachable through the operation, and a response that is not a valid release descriptor is still returned to the caller.",
-      "published": "2026-12-27T06:18:09.050",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55819"
+      "id": "CVE-2026-160582",
+      "summary": "Movary 0.70.0 before 0.84.2 contains a server-side request forgery vulnerability in MastodonApi::createPost() that allows authenticated non-administrator users to direct requests to arbitrary hosts by setting the Mastodon account name. Attackers can set the host after the second @ to a server they control and redirect requests to internal services, using posting job status to probe them.",
+      "published": "2026-12-27T14:19:51.850",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160582"
     },
     {
-      "id": "CVE-2026-55818",
-      "summary": "MinIO AIStor from RELEASE.2026-02-02T23-40-11Z and before RELEASE.2026-05-28T20-50-32Z does not range-check the pageSize parameter of the S3 Tables (Iceberg REST catalog) operations that list tables and views before using it as the capacity of a single memory allocation. A negative value is interpreted as a very large unsigned size, and positive values up to about two billion are used as given, so a single request can make the server attempt to allocate up to about 224 GiB of memory at once. The resulting out-of-memory condition terminates the server process. A caller authorized to list tables or views in a catalog can stop the server with one request.",
-      "published": "2026-12-27T06:18:08.890",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55818"
+      "id": "CVE-2026-160581",
+      "summary": "LimeSurvey 4.4.0 before 7.16.0 contains an incorrect authorization vulnerability that allows authenticated users with survey settings permission to reassign a survey's group (gsid). Attackers who can create survey groups can move surveys into groups they own via general settings, mass action, or RemoteControl set_survey_properties to read, export and delete responses and participants.",
+      "published": "2026-12-27T14:19:51.597",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160581"
     },
     {
-      "id": "CVE-2026-55817",
-      "summary": "MinIO AIStor from RELEASE.2021-06-14T01-29-23Z and before RELEASE.2026-05-28T20-50-32Z, when a server-side-encrypted (SSE-S3 or SSE-KMS) ZIP archive object with no stored index is first listed through MinIO's ZIP-archive listing extension, persists the archive's index, containing its member names and uncompressed sizes, in the object's metadata without encryption; releases before RELEASE.2022-12-12T19-27-27Z also did so when an archive member was read. An actor able to read the backend storage outside MinIO's access controls, for example a node's filesystem, a backup or snapshot, or a discarded drive, can recover this metadata even though the object's contents are encrypted at rest. Upgrading does not re-encrypt an index that an affected release already stored in plaintext.",
-      "published": "2026-12-27T06:18:08.740",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55817"
+      "id": "CVE-2026-160580",
+      "summary": "Tududi before 2.1.8 contains an incorrect authorization vulnerability in project, area and goal sharing that leaves stale inherited permission rows after items move. Collaborators keep read and write access to tasks, notes and attachments moved out of a shared project, even after the owner revokes the share.",
+      "published": "2026-12-27T14:19:51.413",
+      "cvss": 4.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160580"
     },
     {
-      "id": "CVE-2026-55816",
-      "summary": "MinIO AIStor from RELEASE.2021-06-14T01-29-23Z and before RELEASE.2026-05-28T20-50-32Z does not require the s3:GetObject permission on a ZIP archive object when listing the archive's members through MinIO's ZIP-archive listing extension, a ListObjectsV2 request whose prefix points inside a .zip object and that carries the x-minio-extract header (or, from RELEASE.2025-06-14T21-40-48Z, the x-minio-extract query parameter). The listing path checked only s3:ListBucket on the bucket. A principal granted s3:ListBucket but denied s3:GetObject on a ZIP object, or an unauthenticated caller where a bucket policy grants s3:ListBucket to a wildcard principal, can list the names and uncompressed sizes of the archive's members, which are derived from an object it is not permitted to read. The contents of the archive and of its members remain protected.",
-      "published": "2026-12-27T06:18:08.597",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55816"
+      "id": "CVE-2026-160579",
+      "summary": "NASA CryptoLib through 1.5.2 contains a key/nonce reuse vulnerability in Crypto_increment() that silently resets an overflowing Security Association IV counter to zero and returns success. Attackers observing TC, TM or AOS links using short IV fields can exploit AES-GCM nonce reuse after about 2^32 frames to recover plaintext relationships and forge authenticated frames.",
+      "published": "2026-12-27T14:19:51.233",
+      "cvss": 7.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160579"
     }
   ]
 }
