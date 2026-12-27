@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-27T00:40:54+00:00",
+  "generated_at": "2026-12-27T07:07:33+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-155842",
-      "summary": "Incorrect Authorization vulnerability in Ash.Actions.Update.UpdateMany in ash-project ash allows an actor who may update records to read fields of those records that field policies hide from them.\n\nThe atomic strategies of Ash.update_many/4 and Ash.update_many!/4 (:atomic and the default :atomic_batches) returned the rows the data layer wrote without loading them through Ash. Loading is the step where field policies replace hidden fields with %Ash.ForbiddenField{}, so with return_records?: true every protected field came back in plaintext. Policies that decide which rows may be updated still applied. The :stream strategy, Ash.bulk_update, Ash.bulk_destroy and Ash.bulk_create load their results and are not affected.\n\nThis issue affects ash: from 3.29.0 before 3.43.0.",
-      "published": "2026-12-26T23:18:02.113",
+      "id": "CVE-2026-55821",
+      "summary": "MinIO AIStor from RELEASE.2022-10-02T19-29-29Z and before RELEASE.2026-08-07T18-34-35Z evaluates the s3:ExistingObjectTag policy condition for the PutObjectTagging operation against the tag payload supplied by the caller, the new tags being applied, instead of the tags stored on the object. A caller permitted to call PutObjectTagging under an IAM policy, or anonymously where a bucket policy grants it, can include tag entries in the request to satisfy an allow condition or avoid a deny condition based on s3:ExistingObjectTag, regardless of the tags actually stored on the object. RELEASE.2026-06-06T02-44-06Z was an incomplete fix: a payload tag with a crafted key could still set s3:ExistingObjectTag. This is the write-path counterpart of CVE-2026-55813.",
+      "published": "2026-12-27T06:18:09.433",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155842"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55821"
     },
     {
-      "id": "CVE-2026-154312",
-      "summary": "Incorrect Authorization vulnerability in Ash.Type.Struct in ash-project ash allows an actor who runs a generic action, calculation or load that returns resource records to read private fields of those records that field policies hide from them.\n\nWhen records are returned through the :struct type with instance_of, Ash.Type.Struct.load/4 applies field policies to the fields already populated on them. It limited those fields to public ones, so on resources whose field policies cover private fields with private_fields :hide or :include, populated private fields came back to the actor in plaintext, although a normal read hides them.\n\nThis issue affects ash: from 3.27.0 before 3.43.0.",
-      "published": "2026-12-26T23:18:01.930",
+      "id": "CVE-2026-55820",
+      "summary": "MinIO AIStor from RELEASE.2017-09-29T19-16-56Z and before RELEASE.2026-06-06T02-44-06Z evaluates the aws:SourceIp policy condition against a client address taken from the X-Forwarded-For, X-Real-IP and RFC 7239 Forwarded request headers without verifying that those headers were set by a trusted upstream proxy; releases before RELEASE.2018-03-12T21-25-28Z read only X-Real-IP. A caller who can reach the S3 or administrative API can put an arbitrary address in one of these headers so that aws:SourceIp conditions in IAM policies, which authorize authenticated requests, or in bucket policies, which authorize anonymous requests, are evaluated against the forged address, satisfying IP-based allow conditions and evading IP-based deny conditions. The caller's identity and permissions are otherwise unchanged, so the issue lets a caller exercise existing permissions from a network location the policy was written to exclude. Upgrading to RELEASE.2026-06-06T02-44-06Z does not by itself change this behavior: that release adds a trusted_upstream_proxies setting (MINIO_API_TRUSTED_UPSTREAM_PROXIES), and until it is configured, forwarded headers are still trusted as in earlier releases.",
+      "published": "2026-12-27T06:18:09.227",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154312"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55820"
     },
     {
-      "id": "CVE-2026-154051",
-      "summary": "Incorrect Authorization vulnerability in ash-project ash_json_api lets an API client filter the records of related and relationship routes on data hidden from them, and learn its value from which records come back.\n\nAshJsonApi.Controllers.Helpers.fetch_related/2 applied the request's filter parameter with Ash.Query.filter/2, which treats a filter as trusted code, instead of Ash.Query.filter_input/3. The filter could therefore reference attributes with public?: false, attributes forbidden by field policies (which input filters replace with nil), and relationships to records hidden by read policies. Probes such as contains recover a hidden value one character at a time, for example another user's API token. Before 1.6.0 the index route had the same flaw. The fix applies the filter with Ash.Query.filter_input/3 and the API's field-name transformer, as the index route does.\n\nThis issue affects ash_json_api: from 0.1.2 before 1.9.0.",
-      "published": "2026-12-26T23:18:01.737",
+      "id": "CVE-2026-55819",
+      "summary": "MinIO AIStor from RELEASE.2019-08-29T00-25-01Z and before RELEASE.2026-05-28T20-50-32Z allows SSRF because it does not restrict the destination address of the URL fetched by its administrative server-update operation. An administrator authorized for that operation (admin:ServerUpdate) can make the server send requests to arbitrary network destinations, including hosts the caller cannot otherwise reach. When a destination returned a successful (HTTP 200) response that was not a valid release descriptor, the server included the response body in the error returned to the caller, so the content of those responses could be read. On a cloud instance that exposes an unauthenticated link-local instance-metadata service (IMDSv1), this allowed the instance's role credentials to be retrieved and returned to the caller. The fix in RELEASE.2026-05-28T20-50-32Z refuses only link-local, unspecified and multicast destinations; loopback and private-network destinations remain reachable through the operation, and a response that is not a valid release descriptor is still returned to the caller.",
+      "published": "2026-12-27T06:18:09.050",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154051"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55819"
     },
     {
-      "id": "CVE-2026-147785",
-      "summary": "Incorrect Authorization vulnerability in Ash.Filter in ash-project ash allows an attacker who can pass a filter to Ash.Query.filter_input/2 to read attributes declared with public?: false inside an embedded resource via the at_path option of a filter predicate.\n\nAsh.Filter.parse_input/2 accepts only public attributes, and it checks the attribute that a predicate names. parse_predicates/3 in lib/ash/filter/filter.ex takes the at_path list from the input and wraps that attribute in a get_path call. It does not check that the keys in the path are public attributes of the embedded resource. A predicate such as eq, string_starts_with or greater_than on a private key then decides which records the read returns, which reveals the private value one comparison at a time. A filter that names the private key directly is rejected.\n\nThis issue affects ash: from 2.19.0 before 3.43.0.",
-      "published": "2026-12-26T23:18:01.453",
+      "id": "CVE-2026-55818",
+      "summary": "MinIO AIStor from RELEASE.2026-02-02T23-40-11Z and before RELEASE.2026-05-28T20-50-32Z does not range-check the pageSize parameter of the S3 Tables (Iceberg REST catalog) operations that list tables and views before using it as the capacity of a single memory allocation. A negative value is interpreted as a very large unsigned size, and positive values up to about two billion are used as given, so a single request can make the server attempt to allocate up to about 224 GiB of memory at once. The resulting out-of-memory condition terminates the server process. A caller authorized to list tables or views in a catalog can stop the server with one request.",
+      "published": "2026-12-27T06:18:08.890",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147785"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55818"
     },
     {
-      "id": "CVE-2026-147603",
-      "summary": "Improper Removal of Sensitive Information Before Storage or Transfer vulnerability in Ash.Actions.Read in ash-project ash allows an actor who may read records, but not a field that a field policy protects, to read the values of that field via keyset pagination cursors.\n\nWhen a keyset-paginated read sorts by a protected attribute, Ash.Actions.Read builds each record's keyset with Ash.Page.Keyset.data_with_keyset/3 before it applies field policies. The cursor in __metadata__.keyset holds the real value, while the record shows %Ash.ForbiddenField{}. Sorts set by the action, a preparation or Ash.Query.sort/3 are affected. Sorts from Ash.Query.sort_input/3 are not, because the authorizer rewrites them. Only field policies that are decided per record leak values.\n\nThis issue affects ash: from 2.19.0 before 3.43.0.",
-      "published": "2026-12-26T23:18:01.167",
+      "id": "CVE-2026-55817",
+      "summary": "MinIO AIStor from RELEASE.2021-06-14T01-29-23Z and before RELEASE.2026-05-28T20-50-32Z, when a server-side-encrypted (SSE-S3 or SSE-KMS) ZIP archive object with no stored index is first listed through MinIO's ZIP-archive listing extension, persists the archive's index, containing its member names and uncompressed sizes, in the object's metadata without encryption; releases before RELEASE.2022-12-12T19-27-27Z also did so when an archive member was read. An actor able to read the backend storage outside MinIO's access controls, for example a node's filesystem, a backup or snapshot, or a discarded drive, can recover this metadata even though the object's contents are encrypted at rest. Upgrading does not re-encrypt an index that an affected release already stored in plaintext.",
+      "published": "2026-12-27T06:18:08.740",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147603"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55817"
     },
     {
-      "id": "CVE-2026-140865",
-      "summary": "Incorrect Authorization vulnerability in the bulk create, update and destroy actions in ash-project ash allows an actor who receives the records a bulk action wrote to read public?: false attributes that field policies hide from them.\n\nAfter a bulk write, Ash loaded the returned records with the select, or the public attributes, plus the attributes selected by default, and field policies only checked those. A data layer can return other attributes, such as a private attribute with select_by_default?: false: data layers without the :action_select capability return every attribute, and others return an attribute an action names in action_select. On resources with private_fields :hide or :include, such an attribute reached the actor unchecked. Private attributes selected by default were checked. Ash.bulk_create, Ash.bulk_update and Ash.bulk_destroy with return_records?: true and single-record atomic Ash.update are affected.\n\nThis issue affects ash: from 3.4.9 before 3.43.0.",
-      "published": "2026-12-26T23:18:00.950",
+      "id": "CVE-2026-55816",
+      "summary": "MinIO AIStor from RELEASE.2021-06-14T01-29-23Z and before RELEASE.2026-05-28T20-50-32Z does not require the s3:GetObject permission on a ZIP archive object when listing the archive's members through MinIO's ZIP-archive listing extension, a ListObjectsV2 request whose prefix points inside a .zip object and that carries the x-minio-extract header (or, from RELEASE.2025-06-14T21-40-48Z, the x-minio-extract query parameter). The listing path checked only s3:ListBucket on the bucket. A principal granted s3:ListBucket but denied s3:GetObject on a ZIP object, or an unauthenticated caller where a bucket policy grants s3:ListBucket to a wildcard principal, can list the names and uncompressed sizes of the archive's members, which are derived from an object it is not permitted to read. The contents of the archive and of its members remain protected.",
+      "published": "2026-12-27T06:18:08.597",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140865"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55816"
     }
   ]
 }
