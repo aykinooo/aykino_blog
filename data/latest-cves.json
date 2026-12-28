@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-27T23:47:36+00:00",
+  "generated_at": "2026-12-28T06:15:46+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-160641",
-      "summary": "Vim is an open source, command line text editor. Prior to 9.2.1611, the vimgoto plugin passes the import path from an :import or py3 import line to globpath() without escaping it, so a backtick in the path runs as a shell command when the user presses gf, CTRL-W_f or CTRL-W_gf on a crafted filetype=vim file on a Unix-like system.",
-      "published": "2026-12-27T23:18:03.560",
+      "id": "CVE-2026-160700",
+      "summary": "David-Crty Databasement 1.0.0 before 1.7.8 passes Redis/Valkey passwords via the redis-cli -a command-line flag and persists the command string in backup job logs, which allows authenticated low-privilege users (such as viewer or demo-mode users) to obtain cleartext production Redis/Valkey credentials.",
+      "published": "2026-12-28T05:19:41.543",
+      "cvss": 6.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160700"
+    },
+    {
+      "id": "CVE-2026-160699",
+      "summary": "In VoiceMode before 9.2.0, the opt-in whisper_install and kokoro_install MCP tools accepted an unvalidated caller-supplied install_dir parameter and executed shutil.rmtree (when force_reinstall was enabled) or git reset --hard and git clean -fd on that path, allowing a caller to delete arbitrary writable directories or discard uncommitted work in an enclosing git repository. This was fixed in 9.2.0 by removing install_dir from the MCP tools, verifying that the target directory is the top of an expected upstream git checkout before deletion or reset, and coercing string boolean parameters.",
+      "published": "2026-12-28T05:19:41.347",
+      "cvss": 4.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160699"
+    },
+    {
+      "id": "CVE-2026-160698",
+      "summary": "Vstorm full-stack-ai-agent-template (aka fastapi-fullstack) before 0.2.23 has incorrect access control in generated FastAPI RAG applications. Authenticated users can clone third-party sync source credentials across tenants via POST /knowledge-bases/{kb_id}/sync-sources/{source_id}/clone, query unauthorized collections via POST /rag/search, and perform write or delete actions on knowledge bases with only read access. In addition, GET /rag/status/stream lacks authentication and exposes tenant status events.",
+      "published": "2026-12-28T05:19:41.143",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160698"
+    },
+    {
+      "id": "CVE-2026-160697",
+      "summary": "LeedRSS Leed before 1.16.1 allows unauthenticated remote code execution because the installPlugin action in action.php omits an authentication check, allowing a remote user to invoke Plugin::install() in Plugin.class.php with an arbitrary archive URL that is extracted into the plugins/ directory and automatically included via common.php when declared with @type component.",
+      "published": "2026-12-28T05:19:40.997",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160641"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160697"
     },
     {
-      "id": "CVE-2026-160325",
-      "summary": "A vulnerability was identified in Easypanel up to 2.32.0. This issue affects the function services.wordpress.activatePlugin/services.wordpress.createUser/services.wordpress.optionAdd/services.wordpress.installPlugin of the component tRPC Procedures. Such manipulation of the argument name/roles/display_name/value leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used. Upgrading to version 2.32.2 is capable of addressing this issue. It is recommended to upgrade the affected component.",
-      "published": "2026-12-27T23:18:03.283",
-      "cvss": 9.9,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160325"
+      "id": "CVE-2026-160696",
+      "summary": "In MaxKB before 2.10.11-lts, an incorrect authorization vulnerability in TaskSourceTriggerView.get and TaskSourceTriggerView.Operate.get (apps/trigger/views/trigger.py) allows any authenticated low-privilege workspace member holding the default USER role to read trigger configurations of private applications and tools owned by other users or administrators in the same workspace, because bare RoleConstants.USER.get_workspace_role() was passed directly into the OR-evaluated @has_permissions decorator without an Operate.SELF resource ownership constraint. Successful exploitation discloses cleartext webhook authentication secret tokens (trigger_setting.token, enabling unauthorized webhook invocation of private workflows via /admin/api/trigger/v1/webhook/{trigger_id}) and private application workflow definitions (application_task_list[].work_flow).",
+      "published": "2026-12-28T05:19:40.770",
+      "cvss": 7.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160696"
     },
     {
-      "id": "CVE-2026-160324",
-      "summary": "A vulnerability was determined in Easypanel up to 2.32.1. This vulnerability affects unknown code of the file backend.js of the component Management API. This manipulation causes missing authorization. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 2.32.2 is able to resolve this issue. Upgrading the affected component is recommended.",
-      "published": "2026-12-27T23:18:03.030",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160324"
-    },
-    {
-      "id": "CVE-2026-160323",
-      "summary": "A vulnerability was found in Easypanel up to 2.32.1. This affects an unknown part of the file backend.js of the component HTTP API Endpoint. The manipulation of the argument projectName results in missing authorization. The attack may be performed from remote. The exploit has been made public and could be used. Upgrading to version 2.32.2 is able to mitigate this issue. It is suggested to upgrade the affected component.",
-      "published": "2026-12-27T23:18:02.770",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160323"
-    },
-    {
-      "id": "CVE-2026-160321",
-      "summary": "A vulnerability has been found in Easypanel up to 2.32.1. Affected by this issue is some unknown functionality of the file backend.js of the component HTTP API Endpoint. The manipulation of the argument projectName leads to missing authorization. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 2.32.2 can resolve this issue. The affected component should be upgraded.",
-      "published": "2026-12-27T23:18:02.513",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160321"
-    },
-    {
-      "id": "CVE-2026-145759",
-      "summary": "HAProxy before 3.4.8 allows a remote unauthenticated attacker to cause a denial of service (process crash) by sending crafted HTTP/2 CONTINUATION frames. While handling them, HAProxy calls b_move() but an overly strict BUG_ON() check on the shift distance treats the move as impossible and aborts the process, dropping every connection it was handling.",
-      "published": "2026-12-27T23:18:02.330",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145759"
+      "id": "CVE-2026-160695",
+      "summary": "The local API server in BloopAI Vibe Kanban (npm package vibe-kanban) before 0.1.47 listens on 127.0.0.1 without authentication and relied only on an Origin check, which also accepted any request whose Origin matched its Host header. A remote attacker can use DNS rebinding so that a web page visited by the user sends requests to the local server with both Host and Origin set to the attacker's domain. While Vibe Kanban is running, this lets the page use the local API as that user to read machine and configuration information, list directories, change the app config, add MCP servers with attacker-chosen commands to coding-agent configuration, and run commands on the machine through the terminal WebSocket.",
+      "published": "2026-12-28T05:19:40.560",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160695"
     }
   ]
 }
