@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-28T06:15:46+00:00",
+  "generated_at": "2026-12-28T17:43:12+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-160700",
-      "summary": "David-Crty Databasement 1.0.0 before 1.7.8 passes Redis/Valkey passwords via the redis-cli -a command-line flag and persists the command string in backup job logs, which allows authenticated low-privilege users (such as viewer or demo-mode users) to obtain cleartext production Redis/Valkey credentials.",
-      "published": "2026-12-28T05:19:41.543",
-      "cvss": 6.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160700"
+      "id": "CVE-2026-80068",
+      "summary": "MasterStudy LMS plugin for WordPress before 3.7.57 contains a missing authorization vulnerability in the wpcfto_get_image_url AJAX action, which performs no capability check, nonce verification, or check that the requesting user may view the attachment's parent post. Attackers with any authenticated account, including Subscribers, can supply arbitrary attachment IDs to retrieve the URLs of media attached to private or draft content and enumerate every attachment on the site.",
+      "published": "2026-12-28T17:30:26.430",
+      "cvss": 4.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80068"
     },
     {
-      "id": "CVE-2026-160699",
-      "summary": "In VoiceMode before 9.2.0, the opt-in whisper_install and kokoro_install MCP tools accepted an unvalidated caller-supplied install_dir parameter and executed shutil.rmtree (when force_reinstall was enabled) or git reset --hard and git clean -fd on that path, allowing a caller to delete arbitrary writable directories or discard uncommitted work in an enclosing git repository. This was fixed in 9.2.0 by removing install_dir from the MCP tools, verifying that the target directory is the top of an expected upstream git checkout before deletion or reset, and coercing string boolean parameters.",
-      "published": "2026-12-28T05:19:41.347",
-      "cvss": 4.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160699"
+      "id": "CVE-2026-160971",
+      "summary": "Insufficient logging in the audit log of OctoWatt from 0.2.0 before 0.3.0 allows an authenticated user to make changes that their role permits through the admin API without an entry in the audit log via a request path with percent-encoded letters",
+      "published": "2026-12-28T17:25:14.627",
+      "cvss": 4.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160971"
     },
     {
-      "id": "CVE-2026-160698",
-      "summary": "Vstorm full-stack-ai-agent-template (aka fastapi-fullstack) before 0.2.23 has incorrect access control in generated FastAPI RAG applications. Authenticated users can clone third-party sync source credentials across tenants via POST /knowledge-bases/{kb_id}/sync-sources/{source_id}/clone, query unauthorized collections via POST /rag/search, and perform write or delete actions on knowledge bases with only read access. In addition, GET /rag/status/stream lacks authentication and exposes tenant status events.",
-      "published": "2026-12-28T05:19:41.143",
-      "cvss": 5.4,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160698"
-    },
-    {
-      "id": "CVE-2026-160697",
-      "summary": "LeedRSS Leed before 1.16.1 allows unauthenticated remote code execution because the installPlugin action in action.php omits an authentication check, allowing a remote user to invoke Plugin::install() in Plugin.class.php with an arbitrary archive URL that is extracted into the plugins/ directory and automatically included via common.php when declared with @type component.",
-      "published": "2026-12-28T05:19:40.997",
+      "id": "CVE-2026-160967",
+      "summary": "TestLink version 1.9.20 and prior contains an unauthenticated code injection vulnerability in install/installNewDB.php that allows remote attackers to execute arbitrary PHP code. The installer remains reachable after installation and writes the tl_loginpassword value unescaped into the DB_PASS definition in config_db.inc.php, which is included on every page. Attackers can point the installer at a database server they control and supply a password containing a single quote to inject PHP code. This is an incomplete fix of CVE-2018-7466.",
+      "published": "2026-12-28T17:25:14.463",
       "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160697"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160967"
     },
     {
-      "id": "CVE-2026-160696",
-      "summary": "In MaxKB before 2.10.11-lts, an incorrect authorization vulnerability in TaskSourceTriggerView.get and TaskSourceTriggerView.Operate.get (apps/trigger/views/trigger.py) allows any authenticated low-privilege workspace member holding the default USER role to read trigger configurations of private applications and tools owned by other users or administrators in the same workspace, because bare RoleConstants.USER.get_workspace_role() was passed directly into the OR-evaluated @has_permissions decorator without an Operate.SELF resource ownership constraint. Successful exploitation discloses cleartext webhook authentication secret tokens (trigger_setting.token, enabling unauthorized webhook invocation of private workflows via /admin/api/trigger/v1/webhook/{trigger_id}) and private application workflow definitions (application_task_list[].work_flow).",
-      "published": "2026-12-28T05:19:40.770",
-      "cvss": 7.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160696"
+      "id": "CVE-2026-160963",
+      "summary": "RayLabsHQ gitea-mirror 3.31.0 before 3.100.0 contains an exposure of resource to wrong sphere vulnerability in clonePathFor() and clonePathForRepository() that shares push engine bare clones across accounts. Authenticated users knowing another account's private repository and branch names can add a same-named repository to copy that private content into their own mirror.",
+      "published": "2026-12-28T17:25:14.247",
+      "cvss": 5.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160963"
     },
     {
-      "id": "CVE-2026-160695",
-      "summary": "The local API server in BloopAI Vibe Kanban (npm package vibe-kanban) before 0.1.47 listens on 127.0.0.1 without authentication and relied only on an Origin check, which also accepted any request whose Origin matched its Host header. A remote attacker can use DNS rebinding so that a web page visited by the user sends requests to the local server with both Host and Origin set to the attacker's domain. While Vibe Kanban is running, this lets the page use the local API as that user to read machine and configuration information, list directories, change the app config, add MCP servers with attacker-chosen commands to coding-agent configuration, and run commands on the machine through the terminal WebSocket.",
-      "published": "2026-12-28T05:19:40.560",
-      "cvss": 8.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160695"
+      "id": "CVE-2026-160962",
+      "summary": "LiveHelperChat before 5.09v contains an authorization bypass vulnerability in lhc_web/modules/lhrestapi/surveychat.php that allows authenticated REST API users to access other departments' chat surveys. Attackers with the survey permission can iterate sequential chat_id values to read, overwrite, or delete survey responses because hasAccessToRead() and hasAccessToWrite() are never checked.",
+      "published": "2026-12-28T17:25:14.043",
+      "cvss": 5.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160962"
+    },
+    {
+      "id": "CVE-2026-160961",
+      "summary": "LiveHelperChat before 5.09v contains an authorization bypass vulnerability in translatevisitormessage.php that allows authenticated operators to modify messages in unauthorized chats via the msg_id parameter. Attackers with translation permission and access to one chat can supply a foreign msg_id to append translations to and alter stored messages in other departments' chats.",
+      "published": "2026-12-28T17:25:13.840",
+      "cvss": 4.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160961"
     }
   ]
 }
