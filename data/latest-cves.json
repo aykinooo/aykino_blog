@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-29T09:28:01+00:00",
+  "generated_at": "2026-12-29T17:56:26+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-161472",
-      "summary": "A flaw was found in the UserPolicyProvider component of Keycloak. The issue occurs because the system uses a substring matching method instead of an exact match when evaluating user policies. This allows a client manager to gain the authorization rights of a target user by using a portion of that user name or ID. As a result, an attacker could access sensitive information or perform actions intended only for the target user.",
-      "published": "2026-12-29T09:18:04.923",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161472"
+      "id": "CVE-2026-73688",
+      "summary": "Xorcom CompletePBX before 5.4.1 contains a missing authentication vulnerability in the epm_query API endpoint that allows unauthenticated attackers to retrieve the SIP device and extension directory. The handler is configured with neither token authentication nor the IP allow-list, so while an administrator's phone scan window is open, which each request extends, any caller can query device IDs, extension names, descriptions, and extension numbers.",
+      "published": "2026-12-29T17:19:57.900",
+      "cvss": 3.7,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73688"
     },
     {
-      "id": "CVE-2026-161471",
-      "summary": "A flaw was found in the identity provider FORCE sync mode of the keycloak-services library, which is the core component of Red Hat Build of Keycloak responsible for authentication and user federation. The issue occurs when a federated user's email is updated during login without checking if the new email conflicts with an existing user's username. An attacker can exploit this by changing their email at an external provider to match a victim's username, causing the victim to be locked out of their account during subsequent login attempts.",
-      "published": "2026-12-29T09:18:04.743",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161471"
-    },
-    {
-      "id": "CVE-2026-161469",
-      "summary": "The MeetingHub developed by HAMASTAR Technology has a Use of Hard-coded Cryptographic Key vulnerability. Unauthenticated remote attackers can use this hard-coded key to encrypt the username they intend to query and send requests to the system API to retrieve user sensitive data, such as usernames and plain text passwords.",
-      "published": "2026-12-29T09:18:04.570",
-      "cvss": 9.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161469"
-    },
-    {
-      "id": "CVE-2026-161468",
-      "summary": "The MeetingHub developed by HAMASTAR Technology has a SQL Injection vulnerability. Unauthenticated remote attackers can inject arbitrary SQL commands to read database contents.",
-      "published": "2026-12-29T09:18:04.407",
+      "id": "CVE-2026-73687",
+      "summary": "Xorcom CompletePBX before 5.4.1 contains an information disclosure vulnerability in the phonebook provisioning URL that allows unauthenticated attackers to download the phonebooks of every tenant. Access to GET /phonebooks/<token>/phonebook.xml is authorized by a token encrypted with a hardcoded AES key that is identical on every installation, and the tenant ID in the token is not checked on lookup, so an attacker can forge tokens and enumerate phonebook IDs to obtain contact names and phone numbers.",
+      "published": "2026-12-29T17:19:57.727",
       "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161468"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73687"
     },
     {
-      "id": "CVE-2026-161467",
-      "summary": "The MeetingHub developed by HAMASTAR Technology has a Sensitive Data Exposure vulnerability. Unauthenticated remote attackers can directly access a system configuration file and obtain plaintext administrator credentials.",
-      "published": "2026-12-29T09:18:04.200",
+      "id": "CVE-2026-73686",
+      "summary": "Xorcom CompletePBX before 5.4.1 contains an OS command injection vulnerability in the register_license API endpoint that allows an authenticated user to execute arbitrary commands as the web server user. The service_request() handler concatenates the key parameter unescaped into an xlic register command executed through a shell. The /api endpoints are restricted by the App Access IP allow-list, which is empty by default, so the endpoint is reachable remotely only when an administrator has populated the allow-list or the application is placed behind a reverse proxy.",
+      "published": "2026-12-29T17:19:57.547",
       "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161467"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73686"
     },
     {
-      "id": "CVE-2026-159918",
-      "summary": "Missing Authorization vulnerability in weDevs weDocs wedocs allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects weDocs: from n/a before 2.6.7.",
-      "published": "2026-12-29T09:18:04.010",
+      "id": "CVE-2026-73685",
+      "summary": "Xorcom CompletePBX before 5.4.1 contains an OS command injection vulnerability in the System Settings timezone field that allows an authenticated administrator to execute arbitrary commands as root. The system_misc module passes the timezone value from the request to the ombu-helper timedate routine, which runs as root through a passwordless sudo rule and concatenates it unescaped into a timedatectl shell command.",
+      "published": "2026-12-29T17:19:57.363",
+      "cvss": 7.2,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73685"
+    },
+    {
+      "id": "CVE-2026-73684",
+      "summary": "Xorcom CompletePBX before 5.4.1 contains an OS command injection vulnerability in the phonebook click-to-dial feature that allows an authenticated portal user to execute arbitrary commands as root. The callnumber() handler in the my_phonebook module passes the dialed number from the request unescaped to the ombu-helper dial_number routine, which runs as root through a passwordless sudo rule and builds a shell command from the number when it moves the generated Asterisk call file.",
+      "published": "2026-12-29T17:19:57.170",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73684"
+    },
+    {
+      "id": "CVE-2026-162006",
+      "summary": "llm-d-router 0.4.0 through 1.1.0 contains a missing resource release vulnerability in the pd-sidecar proxy that allows unauthenticated attackers to pin KV cache blocks on prefill pods. Attackers can send long prompts with min_tokens greater than max_tokens, or stream_options without stream, so decode rejects requests while prefill KV blocks stay pinned, degrading prefill capacity.",
+      "published": "2026-12-29T17:19:46.283",
       "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159918"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162006"
     }
   ]
 }
