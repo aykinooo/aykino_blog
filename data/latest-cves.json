@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-29T17:56:26+00:00",
+  "generated_at": "2026-12-29T23:30:49+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-73688",
-      "summary": "Xorcom CompletePBX before 5.4.1 contains a missing authentication vulnerability in the epm_query API endpoint that allows unauthenticated attackers to retrieve the SIP device and extension directory. The handler is configured with neither token authentication nor the IP allow-list, so while an administrator's phone scan window is open, which each request extends, any caller can query device IDs, extension names, descriptions, and extension numbers.",
-      "published": "2026-12-29T17:19:57.900",
-      "cvss": 3.7,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73688"
+      "id": "CVE-2026-87717",
+      "summary": "NASA CryptoLib versions 1.5.0 through 1.5.2 do not validate mandatory TC authentication bit mask coverage. An authentication-only Security Association with an all-zero mask produces an authentication payload independent of frame contents. An attacker able to observe a valid frame and replace a same-length frame in the same authentication context can reuse its MAC, causing CryptoLib to accept modified TC data. Exploitation requires the invalid mask to be active.",
+      "published": "2026-12-29T23:18:21.707",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87717"
     },
     {
-      "id": "CVE-2026-73687",
-      "summary": "Xorcom CompletePBX before 5.4.1 contains an information disclosure vulnerability in the phonebook provisioning URL that allows unauthenticated attackers to download the phonebooks of every tenant. Access to GET /phonebooks/<token>/phonebook.xml is authorized by a token encrypted with a hardcoded AES key that is identical on every installation, and the tenant ID in the token is not checked on lookup, so an attacker can forge tokens and enumerate phonebook IDs to obtain contact names and phone numbers.",
-      "published": "2026-12-29T17:19:57.727",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73687"
+      "id": "CVE-2026-63468",
+      "summary": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, the /xacml/policies import endpoint allows a realm administrator to select Java classes through the DataType attribute of AttributeValue elements in an imported XACML policy. XACMLPrivilegeUtils.createDefaultObject() invokes Class.forName(className).newInstance() before checking the entitlement type, so static initializers and no-argument constructors execute before a later instanceof check can reject the class. The ResourceAttributeUtil resource-attribute path exposes a related sink through the same import. A class must be present on the OpenAM classpath with a no-argument constructor, and importing a crafted policy can escalate policy-administration privileges to code execution on the OpenAM host. This issue is fixed in version 16.1.2.",
+      "published": "2026-12-29T23:18:20.830",
+      "cvss": 9.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63468"
     },
     {
-      "id": "CVE-2026-73686",
-      "summary": "Xorcom CompletePBX before 5.4.1 contains an OS command injection vulnerability in the register_license API endpoint that allows an authenticated user to execute arbitrary commands as the web server user. The service_request() handler concatenates the key parameter unescaped into an xlic register command executed through a shell. The /api endpoints are restricted by the App Access IP allow-list, which is empty by default, so the endpoint is reachable remotely only when an administrator has populated the allow-list or the application is placed behind a reverse proxy.",
-      "published": "2026-12-29T17:19:57.547",
-      "cvss": 7.5,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73686"
+      "id": "CVE-2026-161537",
+      "summary": "A vulnerability was detected in DRYTRIX TimeTracker up to 5.22.0. Affected by this vulnerability is the function list_payments/get_payment/create_payment/update_payment/delete_payment of the file app/routes/api_v1_payments.py of the component Payments API. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit is now public and may be used. Upgrading to version 5.23.0 addresses this issue. The patch is identified as c5ff0eba3b770070373bc4e57034aa13863e65b2. Upgrading the affected component is advised.",
+      "published": "2026-12-29T23:18:10.817",
+      "cvss": 6.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161537"
     },
     {
-      "id": "CVE-2026-73685",
-      "summary": "Xorcom CompletePBX before 5.4.1 contains an OS command injection vulnerability in the System Settings timezone field that allows an authenticated administrator to execute arbitrary commands as root. The system_misc module passes the timezone value from the request to the ombu-helper timedate routine, which runs as root through a passwordless sudo rule and concatenates it unescaped into a timedatectl shell command.",
-      "published": "2026-12-29T17:19:57.363",
-      "cvss": 7.2,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73685"
+      "id": "CVE-2026-161536",
+      "summary": "A security vulnerability has been detected in DRYTRIX TimeTracker up to 5.22.0. Affected is the function send_invoice_peppol_api of the file app/routes/api_v1_invoices.py of the component Invoices API v1. The manipulation leads to missing authorization. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 5.23.0 is able to address this issue. The identifier of the patch is c5ff0eba3b770070373bc4e57034aa13863e65b2. It is recommended to upgrade the affected component.",
+      "published": "2026-12-29T23:18:10.560",
+      "cvss": 4.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161536"
     },
     {
-      "id": "CVE-2026-73684",
-      "summary": "Xorcom CompletePBX before 5.4.1 contains an OS command injection vulnerability in the phonebook click-to-dial feature that allows an authenticated portal user to execute arbitrary commands as root. The callnumber() handler in the my_phonebook module passes the dialed number from the request unescaped to the ombu-helper dial_number routine, which runs as root through a passwordless sudo rule and builds a shell command from the number when it moves the generated Asterisk call file.",
-      "published": "2026-12-29T17:19:57.170",
-      "cvss": 8.8,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73684"
+      "id": "CVE-2026-161535",
+      "summary": "A weakness has been identified in Pimcore. This impacts the function getPhpDocClassString of the file models/DataObject/ClassDefinition/Data.php of the component DataObject Class Definition. Executing a manipulation of the argument classes can lead to code injection. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. Upgrading to version 2026.3.0 will fix this issue. This patch is called 030c9f21f94c02e8d3bbefc7199196742e715366. Upgrading the affected component is recommended.",
+      "published": "2026-12-29T23:18:10.260",
+      "cvss": 6.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161535"
     },
     {
-      "id": "CVE-2026-162006",
-      "summary": "llm-d-router 0.4.0 through 1.1.0 contains a missing resource release vulnerability in the pd-sidecar proxy that allows unauthenticated attackers to pin KV cache blocks on prefill pods. Attackers can send long prompts with min_tokens greater than max_tokens, or stream_options without stream, so decode rejects requests while prefill KV blocks stay pinned, degrading prefill capacity.",
-      "published": "2026-12-29T17:19:46.283",
-      "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162006"
+      "id": "CVE-2026-161531",
+      "summary": "A vulnerability was determined in TRENDnet TEW-673GRU 1.00B40. The affected element is an unknown function of the component httpd HNAP handler. This manipulation causes missing authorization. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. TRENDnet confirmed that the TEW-673GRU has been EOL since 2012 and that there is no way for them to check whether such a vulnerability exists or any method for them to patch the potential vulnerability, confirming that no fix is planned for this product. This vulnerability only affects products that are no longer supported by the maintainer.",
+      "published": "2026-12-29T23:18:09.977",
+      "cvss": 10.0,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161531"
     }
   ]
 }
