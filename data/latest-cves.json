@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-29T23:30:49+00:00",
+  "generated_at": "2026-12-30T06:12:00+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-87717",
-      "summary": "NASA CryptoLib versions 1.5.0 through 1.5.2 do not validate mandatory TC authentication bit mask coverage. An authentication-only Security Association with an all-zero mask produces an authentication payload independent of frame contents. An attacker able to observe a valid frame and replace a same-length frame in the same authentication context can reuse its MAC, causing CryptoLib to accept modified TC data. Exploitation requires the invalid mask to be active.",
-      "published": "2026-12-29T23:18:21.707",
-      "cvss": null,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87717"
+      "id": "CVE-2026-162325",
+      "summary": "musl libc before 1.2.7 accepts Netlink packets without performing nl_pid and MSG_TRUNC checks, which may (for example) allow CAP_NET_ADMIN processes to write to unintended memory locations and change a program's flow of control, when getifaddrs or if_nameindex is called.",
+      "published": "2026-12-30T05:19:38.700",
+      "cvss": 6.6,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162325"
     },
     {
-      "id": "CVE-2026-63468",
-      "summary": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, the /xacml/policies import endpoint allows a realm administrator to select Java classes through the DataType attribute of AttributeValue elements in an imported XACML policy. XACMLPrivilegeUtils.createDefaultObject() invokes Class.forName(className).newInstance() before checking the entitlement type, so static initializers and no-argument constructors execute before a later instanceof check can reject the class. The ResourceAttributeUtil resource-attribute path exposes a related sink through the same import. A class must be present on the OpenAM classpath with a no-argument constructor, and importing a crafted policy can escalate policy-administration privileges to code execution on the OpenAM host. This issue is fixed in version 16.1.2.",
-      "published": "2026-12-29T23:18:20.830",
-      "cvss": 9.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63468"
+      "id": "CVE-2026-162324",
+      "summary": "musl libc before 1.2.7, when an untrusted regular expression is used with regcomp, has multiple integer overflows, possibly leading to incorrect allocation sizes and out-of-bounds heap writes. NOTE: this issue exists because of an incomplete fix for CVE-2026-107891 that did not consider a certain \"n=2048, k=512\" case.",
+      "published": "2026-12-30T05:19:38.430",
+      "cvss": 8.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162324"
     },
     {
-      "id": "CVE-2026-161537",
-      "summary": "A vulnerability was detected in DRYTRIX TimeTracker up to 5.22.0. Affected by this vulnerability is the function list_payments/get_payment/create_payment/update_payment/delete_payment of the file app/routes/api_v1_payments.py of the component Payments API. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit is now public and may be used. Upgrading to version 5.23.0 addresses this issue. The patch is identified as c5ff0eba3b770070373bc4e57034aa13863e65b2. Upgrading the affected component is advised.",
-      "published": "2026-12-29T23:18:10.817",
+      "id": "CVE-2026-162035",
+      "summary": "A vulnerability was detected in CatchAdmin 1.2.0/1.2.1. This impacts the function install of the file src/Support/ComposerPackageInstaller.php of the component Plugin Installer. The manipulation of the argument Name results in os command injection. The attack may be launched remotely. The exploit is now public and may be used.",
+      "published": "2026-12-30T05:19:38.027",
+      "cvss": 7.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162035"
+    },
+    {
+      "id": "CVE-2026-162034",
+      "summary": "A security vulnerability has been detected in Gurux GuruxDLMS.c 9.0.2611.3001. This affects the function cosem_setPushSetup of the file development/src/gxsetmalloc.c. The manipulation leads to out-of-bounds write. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 9.0.2612.0401 mitigates this issue. The identifier of the patch is ea893a2559a337597ac1a8cebe4f60a81dba8abe. It is recommended to upgrade the affected component.",
+      "published": "2026-12-30T05:19:37.657",
+      "cvss": 5.3,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162034"
+    },
+    {
+      "id": "CVE-2026-162033",
+      "summary": "A weakness has been identified in ScadaBR 1.2. The impacted element is the function restoreFiles of the file ZIPProjectManager.java of the component Project Import. Executing a manipulation can lead to path traversal. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "published": "2026-12-30T05:19:37.300",
       "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161537"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162033"
     },
     {
-      "id": "CVE-2026-161536",
-      "summary": "A security vulnerability has been detected in DRYTRIX TimeTracker up to 5.22.0. Affected is the function send_invoice_peppol_api of the file app/routes/api_v1_invoices.py of the component Invoices API v1. The manipulation leads to missing authorization. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. Upgrading to version 5.23.0 is able to address this issue. The identifier of the patch is c5ff0eba3b770070373bc4e57034aa13863e65b2. It is recommended to upgrade the affected component.",
-      "published": "2026-12-29T23:18:10.560",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161536"
-    },
-    {
-      "id": "CVE-2026-161535",
-      "summary": "A weakness has been identified in Pimcore. This impacts the function getPhpDocClassString of the file models/DataObject/ClassDefinition/Data.php of the component DataObject Class Definition. Executing a manipulation of the argument classes can lead to code injection. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. Upgrading to version 2026.3.0 will fix this issue. This patch is called 030c9f21f94c02e8d3bbefc7199196742e715366. Upgrading the affected component is recommended.",
-      "published": "2026-12-29T23:18:10.260",
-      "cvss": 6.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161535"
-    },
-    {
-      "id": "CVE-2026-161531",
-      "summary": "A vulnerability was determined in TRENDnet TEW-673GRU 1.00B40. The affected element is an unknown function of the component httpd HNAP handler. This manipulation causes missing authorization. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. TRENDnet confirmed that the TEW-673GRU has been EOL since 2012 and that there is no way for them to check whether such a vulnerability exists or any method for them to patch the potential vulnerability, confirming that no fix is planned for this product. This vulnerability only affects products that are no longer supported by the maintainer.",
-      "published": "2026-12-29T23:18:09.977",
-      "cvss": 10.0,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161531"
+      "id": "CVE-2026-161852",
+      "summary": "A vulnerability has been found in JohnCMS 9.x. Affected is an unknown function of the file system/src/Comments.php of the component Comment Handler. The manipulation leads to cross site scripting. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used. Upgrading to version 10.0.0 is able to address this issue. The identifier of the patch is 96d1d03a203fdc836a2dbd5bbd473a8ef21d592d. You should upgrade the affected component.",
+      "published": "2026-12-30T05:19:36.907",
+      "cvss": 3.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161852"
     }
   ]
 }
