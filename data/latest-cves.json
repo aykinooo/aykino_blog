@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-30T21:17:48+00:00",
+  "generated_at": "2026-12-31T02:36:35+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-162738",
-      "summary": "A flaw was found in Quay. An authenticated user capable of managing robot identity federation bindings can supply a malicious OpenID Connect (OIDC) issuer URL. When validating a federated token, Quay fetches configuration data from the issuer without performing host verification checks, leading to a Server-Side Request Forgery (SSRF) vulnerability. An attacker can exploit this issue to force Quay to send unauthorized HTTP requests to internal network services or cloud metadata endpoints.",
-      "published": "2026-12-30T20:19:55.307",
-      "cvss": 5.0,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162738"
+      "id": "CVE-2026-162877",
+      "summary": "yudao-mall-uniapp (yudaocode) before 2026.11 contains a DOM-based cross-site scripting (XSS) vulnerability in sheep/ui/su-video/components/dom-video.vue. The initVideoHtml() method interpolates the src, poster, and objectFit values into an HTML string using ES6 template literals and renders it with v-html without escaping HTML attribute values. If an attacker can control or tamper with the video URL or poster (for example, a product video URL), they can break out of the attribute and inject arbitrary HTML/JavaScript, leading to script execution in the victim's context and possible theft of locally stored authentication tokens and account takeover. The fix escapes HTML attribute values for src, poster, and source elements and restricts object-fit to an allowlist.",
+      "published": "2026-12-31T02:19:29.580",
+      "cvss": null,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162877"
     },
     {
-      "id": "CVE-2026-162203",
-      "summary": "A weakness has been identified in vgmstream r2117/r2168. The affected element is the function get_sfa_header_offset of the file src/meta/crid.c of the component CRID Metadata Parser. This manipulation causes infinite loop. Remote exploitation of the attack is possible. The exploit has been made available to the public and could be used for attacks. The reported GitHub issue was closed with the reason \"completed\". However, it was not possible to determine the PR or commit which could have fixed this issue.",
-      "published": "2026-12-30T20:19:54.337",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162203"
+      "id": "CVE-2026-162876",
+      "summary": "CleanWallet in HoosatNetwork htn-stratum-bridge 1.0.0 before 1.8.1 truncates an over-long miner address at a fixed byte offset, which can split a multi-byte UTF-8 character. The invalid string is used as a Prometheus label value, and the resulting panic in the per-connection goroutine is not recovered. This allows remote unauthenticated clients to cause a denial of service (bridge process exit) via a single mining.authorize request.",
+      "published": "2026-12-31T02:19:29.393",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162876"
     },
     {
-      "id": "CVE-2026-162202",
-      "summary": "A security flaw has been discovered in vgmstream r2117/r2168. Impacted is the function init_vgmstream_caf of the file src/meta/caf.c of the component Caf Metadata Parser. The manipulation results in infinite loop. The attack may be launched remotely. The exploit has been released to the public and may be used for attacks. The reported GitHub issue was closed with the reason \"completed\". However, it was not possible to determine the PR or commit which could have fixed this issue.",
-      "published": "2026-12-30T20:19:54.060",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162202"
+      "id": "CVE-2026-162875",
+      "summary": "OpenSign 2.3.2 through 3.3.3 contains a missing authentication vulnerability in the signPdf Parse cloud function that allows unauthenticated attackers to sign documents as any signer. Attackers knowing a document id can submit arbitrary PDF bytes in pdfFile to overwrite completed documents, forge audit trail entries, and obtain server-signed PKCS#7 signatures.",
+      "published": "2026-12-31T02:19:29.193",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162875"
     },
     {
-      "id": "CVE-2026-162201",
-      "summary": "A vulnerability was identified in vgmstream r2117/r2168. This issue affects the function ww2ogg_generate_vorbis_setup of the file src/coding/vorbis_custom_utils_wwise.c of the component Wwise Vorbis Parser. The manipulation leads to infinite loop. The attack may be initiated remotely. The exploit is publicly available and might be used. The reported GitHub issue was closed with the reason \"completed\". However, it was not possible to determine the PR or commit which could have fixed this issue.",
-      "published": "2026-12-30T20:19:53.780",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162201"
+      "id": "CVE-2026-162874",
+      "summary": "DRYTRIX TimeTracker 5.8.3 before 5.26.0 contains a missing authorization vulnerability in connect_integration() and oauth_callback() in app/routes/integrations.py that lets authenticated users hijack global integrations. Attackers can restart the OAuth sign-in with their own external account to store their tokens and QuickBooks realmId, redirecting company expenses and accounting data syncs to them.",
+      "published": "2026-12-31T02:19:29.010",
+      "cvss": 5.9,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162874"
     },
     {
-      "id": "CVE-2026-162200",
-      "summary": "A vulnerability was determined in vgmstream r2117/r2168. This vulnerability affects the function ww2ogg_codebook_library_rebuild of the file src/coding/vorbis_custom_utils_wwise.c of the component Wwise Vorbis Decoder. Executing a manipulation can lead to infinite loop. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized. The reported GitHub issue was closed with the reason \"completed\". However, it was not possible to determine the PR or commit which could have fixed this issue.",
-      "published": "2026-12-30T20:19:53.507",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162200"
+      "id": "CVE-2026-162873",
+      "summary": "DRYTRIX TimeTracker 4.0.0 before 5.25.1 contains a missing authorization vulnerability in /api/v1/inventory endpoints that accept project scopes instead of inventory permissions. Authenticated users lacking inventory roles can use the write:projects token scope to change stock prices, record movements, deactivate suppliers, and read purchase costs and valuation reports.",
+      "published": "2026-12-31T02:19:28.760",
+      "cvss": 7.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162873"
     },
     {
-      "id": "CVE-2026-162113",
-      "summary": "A flaw was found in Red Hat Quay when image security scanning is enabled. An authenticated attacker with image push privileges can supply malicious remote layer references to trigger Server-Side Request Forgery (SSRF). This issue allows the backend scanner to issue unauthorized network requests to arbitrary destinations, potentially exposing internal systems and cloud environment metadata.",
-      "published": "2026-12-30T20:19:53.303",
-      "cvss": 5.0,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162113"
+      "id": "CVE-2026-162872",
+      "summary": "DRYTRIX TimeTracker 5.16.0 before 5.26.0 contains an incorrect authorization vulnerability in EmailSyncService.match_crm() that links synced mailbox threads to CRM records regardless of record ownership. Authenticated users, including read-only viewers, can create a lead using the connected mailbox address or a deal referencing an inaccessible contact_id to read company Gmail or Outlook thread subjects, snippets, participants and dates.",
+      "published": "2026-12-31T02:19:28.580",
+      "cvss": 6.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162872"
     }
   ]
 }
