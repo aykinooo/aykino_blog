@@ -1,48 +1,48 @@
 {
-  "generated_at": "2026-12-31T10:45:04+00:00",
+  "generated_at": "2027-01-01T00:27:16+00:00",
   "source": "https://services.nvd.nist.gov/rest/json/cves/2.0",
   "items": [
     {
-      "id": "CVE-2026-162749",
-      "summary": "A vulnerability was identified in Aula Star Technology AULA F87. Affected by this vulnerability is an unknown functionality of the file AULA_F87_Base_Update.exe of the component Firmware Updater. Such manipulation leads to use of hard-coded cryptographic key\r . The attack needs to be performed locally. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "published": "2026-12-31T10:18:07.863",
-      "cvss": 3.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162749"
+      "id": "CVE-2026-163734",
+      "summary": "The webbrowser crate before 1.22 for Rust (i.e., on Unix platforms handled by src/unix.rs) substitutes the caller-supplied URL into the BROWSER environment-variable template before tokenizing the resulting string with split_ascii_whitespace(). An application that passes an attacker-controlled non-HTTP(S) URL whose parsed form retains spaces, combined with a BROWSER template containing %s, causes text that should remain within one URL argument to become additional command-line arguments of the launched browser. An attacker can therefore inject arbitrary browser command-line options - demonstrated with Chromium by injecting --remote-debugging-port, which exposed a local DevTools endpoint, and --proxy-server, which redirected browser traffic through an attacker-controlled proxy. The available arguments and resulting impact depend on the browser launched by the affected application.",
+      "published": "2027-01-01T00:19:45.023",
+      "cvss": 8.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163734"
     },
     {
-      "id": "CVE-2026-162748",
-      "summary": "A vulnerability was determined in Aula Star Technology AULA F87 up to 20261209. Affected is an unknown function of the file AULA_F87_Base_Update.exe of the component USB HID Vendor Interface. This manipulation causes missing authentication. The attack needs to be launched locally. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "published": "2026-12-31T10:18:07.607",
-      "cvss": 5.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162748"
+      "id": "CVE-2026-163733",
+      "summary": "The burn-ndarray crate before 0.22.0-pre.3 for Rust (of the Burn deep learning framework) constructs tensors from serialized weight data using the unsafe ArrayD::from_shape_vec_unchecked(shape, vec), relying on the invariant bytes.len() == numel(shape) * dtype.size() documented on the TensorData type. Only the TensorData::new and TensorData::quantized constructors enforce that invariant: the derived serde Deserialize implementation - used by all file recorders (NamedMpkFileRecorder, PrettyJsonFileRecorder, BinFileRecorder) - and the public from_bytes/from_bytes_vec constructors do not validate it. A weight file whose shape field is enlarged without changing its bytes payload therefore deserializes into a tensor claiming more elements than its buffer holds, and any subsequent tensor operation reads and writes out of bounds with an out-of-bounds extent fully controlled by the file's shape field.",
+      "published": "2027-01-01T00:19:44.673",
+      "cvss": 8.8,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163733"
     },
     {
-      "id": "CVE-2026-162747",
-      "summary": "A vulnerability was found in Aula Star Technology AULA F87 up to 20261209. This impacts an unknown function of the component Keymap Write Path. The manipulation results in missing authentication. The attack must be initiated from a local position. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "published": "2026-12-31T10:18:07.340",
-      "cvss": 3.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162747"
+      "id": "CVE-2026-163732",
+      "summary": "In uFTP before 4.3.0, parseCommandRest() and parseCommandRetr() in ftpCommandElaborate.c, together with processCommand() in controlChannel/controlChannel.c and processRetr() in dataChannel/dataChannel.c fail to clear workerData.retrRestartAtByte when a RETR command fails with '425 Use PORT or PASV first' or '550 Failed to open file'. Because isTransferCommand() exempts RETR from the generic non-transfer reset and processRetr() resets the offset only after writeRetrFile() succeeds, a failed RETR leaves the stale non-zero byte offset active (violating RFC 959 Section 4.1.3) and causes a subsequent, unrelated RETR in the same session to silently omit the leading bytes of the downloaded file without any protocol error.",
+      "published": "2027-01-01T00:19:44.390",
+      "cvss": 3.1,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163732"
     },
     {
-      "id": "CVE-2026-162746",
-      "summary": "A vulnerability has been found in Froala WYSIWYG Editor up to 5.6.1. This affects the function html.set. The manipulation leads to cross site scripting. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "published": "2026-12-31T10:18:07.083",
-      "cvss": 4.3,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162746"
+      "id": "CVE-2026-163731",
+      "summary": "parseCommandList() in ftpCommandElaborate.c in uFTP before 4.2.0 frees and reallocates the per-client dynamic string listPath.text on the control thread without stopping or synchronizing with an already running listing worker thread that received the raw listPath.text pointer in writeListDataInfoToSocket() (ftpData.c) and dereferences DirectoryInodeName for every entry in FILE_GetDirectoryInodeList() (library/fileManagement.c). Issuing a second LIST/STAT/NLST while a large directory listing is in flight triggers a heap use-after-free in the worker thread, crashing the daemon or reading reallocated heap contents.",
+      "published": "2027-01-01T00:19:44.070",
+      "cvss": 7.5,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163731"
     },
     {
-      "id": "CVE-2026-159852",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in 2day.sk SuperFaktura WooCommerce woocommerce-superfaktura allows Reflected XSS.This issue affects SuperFaktura WooCommerce: from n/a before 1.66.2.",
-      "published": "2026-12-31T10:18:06.640",
+      "id": "CVE-2026-163730",
+      "summary": "In uFTP before 4.2.0, resetWorkerData() in ftpData.c initializes workerData.socketConnection and passiveListeningSocket to 0 rather than -1, while workerCleanup() in dataChannel/dataChannel.c unconditionally closes those descriptor fields on worker teardown. A failed active-mode PORT data connection leaves passiveListeningSocket == 0 and calls close(0), freeing descriptor 0 so the next accepted victim control connection receives fd 0. A second failed data-worker teardown closes fd 0 underneath the victim's active client slot while leaving the victim slot marked socketIsConnected = 1 with its authenticated login state intact; when an attacker subsequently connects and is assigned fd 0 on a higher slot index, the lower-index victim slot reads fd 0 first and executes the attacker's FTP commands under the victim's authenticated identity and home directory.",
+      "published": "2027-01-01T00:19:43.897",
       "cvss": 7.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159852"
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163730"
     },
     {
-      "id": "CVE-2026-159831",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in StylemixThemes Motors motors-car-dealership-classified-listings allows Stored XSS.This issue affects Motors: from n/a before 1.4.132.",
-      "published": "2026-12-31T10:18:06.463",
-      "cvss": 7.1,
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159831"
+      "id": "CVE-2026-163729",
+      "summary": "parseCommandPort() and parseCommandEprt() in ftpCommandElaborate.c, together with active data-connection setup in dataChannel/dataChannel.c and library/connection.c in uFTP before 4.2.0 accept arbitrary IPv4/IPv6 target addresses and TCP ports without checking that the target matches the control-connection peer IP or rejecting privileged ports below 1024 (RFC 2577). An authenticated user can force the uFTP server to initiate outbound TCP connections to internal or third-party hosts, scan internal ports, inject stored file payloads into internal services via RETR, or exfiltrate responses via STOR.",
+      "published": "2027-01-01T00:19:43.730",
+      "cvss": 6.4,
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163729"
     }
   ]
 }
